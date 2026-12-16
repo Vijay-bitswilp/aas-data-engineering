@@ -1,0 +1,16 @@
+{
+  "documents": [
+    {
+      "source_id": "DOC005",
+      "text": "Returns data feed delivery summary The Data Platform engineer deployed batch ingestion and added SQL checks for missing and duplicate return IDs. A senior engineer reviewed dimensional grain and handled the final design walkthrough. The delivery review suggested that the engineer own a dimensional design and mentor another contributor during a practice review.",
+      "version": "doc005",
+      "type": "project_delivery"
+    },
+    {
+      "source_id": "DOC002",
+      "text": "Knowledge transfer for the shared API sandbox Start with the service README and exercise the health route before testing a feature endpoint. Use a local sample payload with fictitious IDs. For Docker practice, build the image and start it with the documented port mapping, then run the same checks against the container.",
+      "version": "doc002",
+      "type": "kt"
+    }
+  ]
+}

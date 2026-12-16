@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "employee_id": "EMP002",
+  "scenario": "promotion",
+  "quality_status": "accepted",
+  "as_of": "2027-01-08T10:00:00+05:30",
+  "feature_version": "f-cf27198ff7ea07f304d66dfe",
+  "dataset_version": "d-d539c4f22d8db663c5faa29b",
+  "role_version": "jd003",
+  "catalogue_version": "cat001",
+  "features": {
+    "current_skills": {
+      "Data Modelling": 1,
+      "Mentoring": 1,
+      "Python": 3,
+      "SQL": 2
+    },
+    "required_skills": {
+      "Data Modelling": 3,
+      "Mentoring": 2,
+      "Python": 3,
+      "SQL": 3
+    },
+    "skill_gaps": [
+      {
+        "skill": "Data Modelling",
+        "gap": 2
+      },
+      {
+        "skill": "Mentoring",
+        "gap": 1
+      },
+      {
+        "skill": "SQL",
+        "gap": 1
+      }
+    ],
+    "fitment": 0.625,
+    "feedback_severity": 2,
+    "unsaid_delta": [],
+    "promotion_gap": {
+      "Data Modelling": 2,
+      "Mentoring": 1
+    },
+    "stack_delta": [],
+    "urgency": "normal",
+    "weekly_learning_hours": 4.0
+  },
+  "capacity": {
+    "timezone": "Asia/Kolkata",
+    "start_date": "2027-01-04",
+    "default_hours_per_week": 4.0,
+    "overrides": [
+      {
+        "week_start": "2027-01-11",
+        "hours": 0.0
+      }
+    ],
+    "deadline": null
+  },
+  "catalogue": [
+    {
+      "module_id": "M03",
+      "title": "SQL and Dimensional Modelling",
+      "skills": [
+        "SQL",
+        "Data Modelling"
+      ],
+      "hours": 5.0,
+      "assessment_hours": 1.0,
+      "prerequisites": [],
+      "rubric_template_id": "R03",
+      "reviewer_role": "SME"
+    },
+    {
+      "module_id": "M04",
+      "title": "Technical Mentoring",
+      "skills": [
+        "Mentoring"
+      ],
+      "hours": 3.0,
+      "assessment_hours": 1.0,
+      "prerequisites": [
+        "M03"
+      ],
+      "rubric_template_id": "R04",
+      "reviewer_role": "manager"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "JD003",
+      "version": "jd003"
+    },
+    {
+      "source_id": "CAT001",
+      "version": "cat001"
+    },
+    {
+      "source_id": "DOC005",
+      "version": "doc005"
+    },
+    {
+      "source_id": "WL002",
+      "version": "wl001"
+    },
+    {
+      "source_id": "DEMO-EVENT-EMP002",
+      "version": "ev-4c21f94ad96cf7fb719bf5c5"
+    }
+  ]
+}

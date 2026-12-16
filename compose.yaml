@@ -1,0 +1,25 @@
+services:
+  data-api:
+    build: .
+    env_file:
+      - .env
+    environment:
+      AAS_DATA_ROOT: /runtime
+      HF_HOME: /model-cache
+      HF_HUB_OFFLINE: "${HF_HUB_OFFLINE:-0}"
+      HF_HUB_DISABLE_XET: "1"
+    ports:
+      - "${AAS_BIND_HOST:-127.0.0.1}:${AAS_PORT:-8000}:8000"
+    volumes:
+      - runtime:/runtime
+      - model-cache:/model-cache
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
+
+volumes:
+  runtime:
+  model-cache:

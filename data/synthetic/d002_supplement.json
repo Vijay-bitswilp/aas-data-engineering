@@ -1,0 +1,367 @@
+{
+  "employees": [
+    {
+      "source": {
+        "source_id": "HR005",
+        "version": "hr001",
+        "effective_at": "2027-01-11T09:00:00+05:30",
+        "observed_at": "2027-01-11T09:00:00+05:30"
+      },
+      "employee_id": "EMP005",
+      "scenario": "onboarding",
+      "team": "API Enablement",
+      "current_role_id": null,
+      "current_role_version": null,
+      "role_id": "ROLE_API_DEV",
+      "role_version": "jd001",
+      "current_skills": {
+        "Python": 3,
+        "FastAPI": 3,
+        "Docker": 1
+      },
+      "shift": "general"
+    },
+    {
+      "source": {
+        "source_id": "HR006",
+        "version": "hr001",
+        "effective_at": "2027-01-11T09:00:00+05:30",
+        "observed_at": "2027-01-11T09:00:00+05:30"
+      },
+      "employee_id": "EMP006",
+      "scenario": "promotion",
+      "team": "Data Platform",
+      "current_role_id": "ROLE_DATA_ENG",
+      "current_role_version": "jd002",
+      "role_id": "ROLE_SENIOR_DATA",
+      "role_version": "jd003",
+      "current_skills": {
+        "Python": 2,
+        "SQL": 1,
+        "Data Modelling": 0,
+        "Mentoring": 2
+      },
+      "shift": "general"
+    },
+    {
+      "source": {
+        "source_id": "HR007",
+        "version": "hr001",
+        "effective_at": "2027-01-11T09:00:00+05:30",
+        "observed_at": "2027-01-11T09:00:00+05:30"
+      },
+      "employee_id": "EMP007",
+      "scenario": "stack_shift",
+      "team": "Platform Foundations",
+      "current_role_id": "ROLE_PLATFORM",
+      "current_role_version": "jd004",
+      "role_id": "ROLE_OBSERVABILITY_POC",
+      "role_version": "jd005",
+      "current_skills": {
+        "Docker": 3,
+        "Kubernetes": 3,
+        "OpenTelemetry": 0
+      },
+      "shift": "general"
+    }
+  ],
+  "resumes": [
+    {
+      "source": {
+        "source_id": "CV005",
+        "version": "cv001",
+        "effective_at": "2027-01-07T09:00:00+05:30",
+        "observed_at": "2027-01-07T09:00:00+05:30"
+      },
+      "employee_id": "EMP005",
+      "experience_months": 32,
+      "highlights": [
+        "Maintained Python and FastAPI validation services on an internal tools team",
+        "Completed a pre-transition API contract practice assessment with a pass"
+      ]
+    },
+    {
+      "source": {
+        "source_id": "CV006",
+        "version": "cv001",
+        "effective_at": "2027-01-07T09:00:00+05:30",
+        "observed_at": "2027-01-07T09:00:00+05:30"
+      },
+      "employee_id": "EMP006",
+      "experience_months": 26,
+      "highlights": [
+        "Operated ingestion checks and mentored junior analysts during rotations",
+        "Completed a pre-transition SQL lab with a revision required on joins and grain"
+      ]
+    },
+    {
+      "source": {
+        "source_id": "CV007",
+        "version": "cv001",
+        "effective_at": "2027-01-07T09:00:00+05:30",
+        "observed_at": "2027-01-07T09:00:00+05:30"
+      },
+      "employee_id": "EMP007",
+      "experience_months": 58,
+      "highlights": [
+        "Owned Kubernetes rollouts and Docker image recovery on a platform team",
+        "Passed a prior Kubernetes rollback simulation on a staging cluster"
+      ]
+    }
+  ],
+  "job_descriptions": [],
+  "competency_matrices": [],
+  "feedback": [
+    {
+      "source": {
+        "source_id": "FB005",
+        "version": "fb001",
+        "effective_at": "2027-01-08T14:00:00+05:30",
+        "observed_at": "2027-01-08T14:00:00+05:30"
+      },
+      "employee_id": "EMP005",
+      "channel": "interview",
+      "positives": [
+        "Explained FastAPI contract validation and Python exception paths"
+      ],
+      "improvement_areas": [
+        "Practice independent Docker startup checks"
+      ]
+    },
+    {
+      "source": {
+        "source_id": "FB006",
+        "version": "fb001",
+        "effective_at": "2027-01-08T14:00:00+05:30",
+        "observed_at": "2027-01-08T14:00:00+05:30"
+      },
+      "employee_id": "EMP005",
+      "channel": "mentor",
+      "positives": [
+        "Found a broken API contract using existing tests"
+      ],
+      "improvement_areas": [
+        "Review image build caching"
+      ]
+    },
+    {
+      "source": {
+        "source_id": "FB007",
+        "version": "fb001",
+        "effective_at": "2027-01-08T14:00:00+05:30",
+        "observed_at": "2027-01-08T14:00:00+05:30"
+      },
+      "employee_id": "EMP006",
+      "channel": "appraisal",
+      "positives": [
+        "Coached a colleague through a data ingestion incident"
+      ],
+      "improvement_areas": [
+        "Practice SQL join cardinality",
+        "Review star schema dimensions and fact grain"
+      ]
+    },
+    {
+      "source": {
+        "source_id": "FB008",
+        "version": "fb001",
+        "effective_at": "2027-01-08T14:00:00+05:30",
+        "observed_at": "2027-01-08T14:00:00+05:30"
+      },
+      "employee_id": "EMP006",
+      "channel": "360",
+      "positives": [
+        "Provided clear peer mentoring and follow-up notes"
+      ],
+      "improvement_areas": [
+        "Build confidence in Python validation and SQL window functions"
+      ]
+    },
+    {
+      "source": {
+        "source_id": "FB009",
+        "version": "fb001",
+        "effective_at": "2027-01-08T14:00:00+05:30",
+        "observed_at": "2027-01-08T14:00:00+05:30"
+      },
+      "employee_id": "EMP007",
+      "channel": "appraisal",
+      "positives": [
+        "Coordinated a clean Kubernetes rollback during rehearsal"
+      ],
+      "improvement_areas": [
+        "Practice OpenTelemetry collector pipeline configuration",
+        "Review trace sampling"
+      ]
+    },
+    {
+      "source": {
+        "source_id": "FB010",
+        "version": "fb001",
+        "effective_at": "2027-01-08T14:00:00+05:30",
+        "observed_at": "2027-01-08T14:00:00+05:30"
+      },
+      "employee_id": "EMP007",
+      "channel": "360",
+      "positives": [
+        "Helped peers diagnose stalled Docker image deployments"
+      ],
+      "improvement_areas": [
+        "Practice collector export diagnostics"
+      ]
+    }
+  ],
+  "rubric_templates": [],
+  "training_modules": [],
+  "availability": [
+    {
+      "source": {
+        "source_id": "AV005",
+        "version": "av001",
+        "effective_at": "2027-01-11T09:00:00+05:30",
+        "observed_at": "2027-01-11T09:00:00+05:30"
+      },
+      "employee_id": "EMP005",
+      "timezone": "Asia/Kolkata",
+      "start_date": "2027-01-11",
+      "default_hours_per_week": 2,
+      "deadline": null
+    },
+    {
+      "source": {
+        "source_id": "AV006",
+        "version": "av001",
+        "effective_at": "2027-01-11T09:00:00+05:30",
+        "observed_at": "2027-01-11T09:00:00+05:30"
+      },
+      "employee_id": "EMP006",
+      "timezone": "Asia/Kolkata",
+      "start_date": "2027-01-11",
+      "default_hours_per_week": 5,
+      "deadline": null
+    },
+    {
+      "source": {
+        "source_id": "AV007",
+        "version": "av001",
+        "effective_at": "2027-01-11T09:00:00+05:30",
+        "observed_at": "2027-01-11T09:00:00+05:30"
+      },
+      "employee_id": "EMP007",
+      "timezone": "Asia/Kolkata",
+      "start_date": "2027-01-11",
+      "default_hours_per_week": 6,
+      "deadline": "2027-01-15"
+    }
+  ],
+  "workload_signals": [
+    {
+      "source": {
+        "source_id": "WL005",
+        "version": "wl001",
+        "effective_at": "2027-01-11T00:00:00+05:30",
+        "observed_at": "2027-01-10T16:00:00+05:30"
+      },
+      "employee_id": "EMP005",
+      "kind": "shift_change",
+      "starts_on": "2027-01-11",
+      "ends_on": "2027-01-17",
+      "available_learning_hours": 1
+    },
+    {
+      "source": {
+        "source_id": "WL006",
+        "version": "wl001",
+        "effective_at": "2027-01-18T00:00:00+05:30",
+        "observed_at": "2027-01-10T16:00:00+05:30"
+      },
+      "employee_id": "EMP006",
+      "kind": "release",
+      "starts_on": "2027-01-18",
+      "ends_on": "2027-01-24",
+      "available_learning_hours": 2.5
+    },
+    {
+      "source": {
+        "source_id": "WL007",
+        "version": "wl001",
+        "effective_at": "2027-01-11T00:00:00+05:30",
+        "observed_at": "2027-01-10T16:00:00+05:30"
+      },
+      "employee_id": "EMP007",
+      "kind": "poc_milestone",
+      "starts_on": "2027-01-11",
+      "ends_on": "2027-01-17",
+      "available_learning_hours": 2
+    }
+  ],
+  "documents": [
+    {
+      "source": {
+        "source_id": "DOC006",
+        "version": "doc006",
+        "effective_at": "2027-01-11T08:00:00+05:30",
+        "observed_at": "2027-01-11T08:00:00+05:30"
+      },
+      "employee_id": "EMP005",
+      "visibility": "employee",
+      "kind": "week_1_expectations",
+      "path": "supplement/api_smoke_expectations.md"
+    },
+    {
+      "source": {
+        "source_id": "DOC007",
+        "version": "doc007",
+        "effective_at": "2027-01-11T08:00:00+05:30",
+        "observed_at": "2027-01-11T08:00:00+05:30"
+      },
+      "employee_id": "EMP005",
+      "visibility": "employee",
+      "kind": "project_delivery",
+      "path": "supplement/api_practice_record.md"
+    },
+    {
+      "source": {
+        "source_id": "DOC008",
+        "version": "doc008",
+        "effective_at": "2027-01-11T08:00:00+05:30",
+        "observed_at": "2027-01-11T08:00:00+05:30"
+      },
+      "employee_id": "EMP006",
+      "visibility": "employee",
+      "kind": "project_delivery",
+      "path": "supplement/dimensional_review.md"
+    },
+    {
+      "source": {
+        "source_id": "DOC009",
+        "version": "doc009",
+        "effective_at": "2027-01-11T08:00:00+05:30",
+        "observed_at": "2027-01-11T08:00:00+05:30"
+      },
+      "employee_id": "EMP007",
+      "visibility": "employee",
+      "kind": "poc_brief",
+      "path": "supplement/collector_sampling_brief.md"
+    },
+    {
+      "source": {
+        "source_id": "DOC010",
+        "version": "doc010",
+        "effective_at": "2027-01-11T08:00:00+05:30",
+        "observed_at": "2027-01-11T08:00:00+05:30"
+      },
+      "employee_id": "EMP007",
+      "visibility": "employee",
+      "kind": "meeting_notes",
+      "path": "supplement/trace_demo_checkpoint.md"
+    }
+  ],
+  "dataset_version": "d002",
+  "catalogue": {
+    "source_id": "CAT001",
+    "version": "cat001",
+    "effective_at": "2026-12-01T09:00:00+05:30",
+    "observed_at": "2026-12-01T09:00:00+05:30"
+  }
+}

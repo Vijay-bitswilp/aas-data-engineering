@@ -1,0 +1,6 @@
+{
+  "employee_id": "EMP006",
+  "query": "Which SQL join cardinality and fact grain issues came up in the dimensional review?",
+  "as_of": "2027-01-11T09:00:00+05:30",
+  "top_k": 5
+}

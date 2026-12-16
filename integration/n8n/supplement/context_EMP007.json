@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "employee_id": "EMP007",
+  "scenario": "stack_shift",
+  "quality_status": "accepted",
+  "as_of": "2027-01-11T09:00:00+05:30",
+  "feature_version": "f-9062882601e809330d7e8250",
+  "dataset_version": "d002",
+  "role_version": "jd005",
+  "catalogue_version": "cat001",
+  "features": {
+    "current_skills": {
+      "Docker": 3,
+      "Kubernetes": 3,
+      "OpenTelemetry": 0
+    },
+    "required_skills": {
+      "Docker": 2,
+      "Kubernetes": 2,
+      "OpenTelemetry": 3
+    },
+    "skill_gaps": [
+      {
+        "skill": "OpenTelemetry",
+        "gap": 3
+      }
+    ],
+    "fitment": 0.6667,
+    "feedback_severity": 3,
+    "unsaid_delta": [],
+    "promotion_gap": null,
+    "stack_delta": [
+      "OpenTelemetry"
+    ],
+    "urgency": "high",
+    "weekly_learning_hours": 6.0
+  },
+  "capacity": {
+    "timezone": "Asia/Kolkata",
+    "start_date": "2027-01-11",
+    "default_hours_per_week": 6.0,
+    "overrides": [
+      {
+        "week_start": "2027-01-11",
+        "hours": 2.0
+      }
+    ],
+    "deadline": "2027-01-15"
+  },
+  "catalogue": [
+    {
+      "module_id": "M05",
+      "title": "Kubernetes Sandbox",
+      "skills": [
+        "Kubernetes"
+      ],
+      "hours": 4.0,
+      "assessment_hours": 1.0,
+      "prerequisites": [],
+      "rubric_template_id": "R05",
+      "reviewer_role": "SME"
+    },
+    {
+      "module_id": "M06",
+      "title": "OpenTelemetry Collector",
+      "skills": [
+        "OpenTelemetry"
+      ],
+      "hours": 4.0,
+      "assessment_hours": 1.0,
+      "prerequisites": [
+        "M05"
+      ],
+      "rubric_template_id": "R06",
+      "reviewer_role": "SME"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "JD005",
+      "version": "jd005"
+    },
+    {
+      "source_id": "CAT001",
+      "version": "cat001"
+    },
+    {
+      "source_id": "DOC009",
+      "version": "doc009"
+    },
+    {
+      "source_id": "WL007",
+      "version": "wl001"
+    }
+  ]
+}

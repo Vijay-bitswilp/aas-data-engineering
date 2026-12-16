@@ -1,0 +1,24 @@
+{
+  "record": {
+    "source": {
+      "source_id": "HR003",
+      "version": "hr001",
+      "effective_at": "2027-01-04T09:00:00+05:30",
+      "observed_at": "2027-01-04T09:00:00+05:30"
+    },
+    "employee_id": "EMP003",
+    "scenario": "stack_shift",
+    "team": "Platform Foundations",
+    "current_role_id": "ROLE_PLATFORM",
+    "current_role_version": "jd004",
+    "role_id": "ROLE_OBSERVABILITY_POC",
+    "role_version": "jd005",
+    "current_skills": {
+      "Docker": 2,
+      "Kubernetes": 0,
+      "OpenTelemetry": 1
+    },
+    "shift": "general"
+  },
+  "request_id": "DEMO-INTAKE-EMP003"
+}

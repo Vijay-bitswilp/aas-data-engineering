@@ -1,0 +1,6 @@
+{
+  "employee_id": "EMP002",
+  "query": "What did the returns feed delivery review say about dimensional design and mentoring?",
+  "top_k": 2,
+  "as_of": "2027-01-04T09:00:00+05:30"
+}

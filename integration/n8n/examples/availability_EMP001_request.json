@@ -1,0 +1,12 @@
+{
+  "event_id": "DEMO-EVENT-EMP001",
+  "employee_id": "EMP001",
+  "reason": "release_crunch",
+  "occurred_at": "2027-01-08T10:00:00+05:30",
+  "overrides": [
+    {
+      "week_start": "2027-01-11",
+      "hours": 1.5
+    }
+  ]
+}

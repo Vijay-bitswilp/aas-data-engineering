@@ -1,0 +1,16 @@
+{
+  "documents": [
+    {
+      "source_id": "DOC004",
+      "text": "Observability PoC brief Validate trace correlation for two sandbox services running in Kubernetes. Capture configuration changes and evidence of trace propagation. The demo uses generated traffic and avoids production customer data. The sandbox deadline is 22 January 2027.",
+      "version": "doc004",
+      "type": "poc_brief"
+    },
+    {
+      "source_id": "DOC003",
+      "text": "Observability PoC kickoff notes The platform team confirmed that the demo should show a trace crossing two test services. The team will supply access to a sandbox namespace. The temporary assignment calls for Kubernetes configuration and OpenTelemetry Collector practice. The delivery deadline is 22 January 2027.",
+      "version": "doc003",
+      "type": "meeting_notes"
+    }
+  ]
+}

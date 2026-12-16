@@ -1,0 +1,22 @@
+{
+  "record": {
+    "source": {
+      "source_id": "HR004",
+      "version": "hr001",
+      "effective_at": "2027-01-04T09:00:00+05:30",
+      "observed_at": "2027-01-04T09:00:00+05:30"
+    },
+    "employee_id": "EMP004",
+    "scenario": "onboarding",
+    "team": "API Enablement",
+    "current_role_id": null,
+    "current_role_version": null,
+    "role_id": "ROLE_API_DEV",
+    "current_skills": {
+      "Python": 2,
+      "FastAPI": 1
+    },
+    "shift": "general"
+  },
+  "request_id": "DEMO-INTAKE-004"
+}

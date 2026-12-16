@@ -1,0 +1,6 @@
+{
+  "employee_id": "EMP005",
+  "query": "What startup evidence should I attach after the container deployment smoke check?",
+  "as_of": "2027-01-11T09:00:00+05:30",
+  "top_k": 5
+}

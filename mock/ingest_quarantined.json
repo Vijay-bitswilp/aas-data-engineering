@@ -1,0 +1,10 @@
+{
+  "quality_status": "quarantined",
+  "employee_id": "EMP004",
+  "issues": [
+    {
+      "code": "MISSING_JD_VERSION",
+      "field": "role_version"
+    }
+  ]
+}

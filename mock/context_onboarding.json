@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "employee_id": "EMP001",
+  "scenario": "onboarding",
+  "quality_status": "accepted",
+  "as_of": "2027-01-04T09:00:00+05:30",
+  "feature_version": "f001",
+  "dataset_version": "d001",
+  "role_version": "jd001",
+  "catalogue_version": "cat001",
+  "features": {
+    "current_skills": {
+      "Python": 3,
+      "FastAPI": 1,
+      "Docker": 0
+    },
+    "required_skills": {
+      "Python": 3,
+      "FastAPI": 3,
+      "Docker": 2
+    },
+    "skill_gaps": [
+      {
+        "skill": "FastAPI",
+        "gap": 2
+      },
+      {
+        "skill": "Docker",
+        "gap": 2
+      }
+    ],
+    "fitment": 0.4444,
+    "feedback_severity": 2,
+    "unsaid_delta": [
+      "container deployment"
+    ],
+    "promotion_gap": null,
+    "stack_delta": [],
+    "urgency": "normal",
+    "weekly_learning_hours": 6
+  },
+  "capacity": {
+    "timezone": "Asia/Kolkata",
+    "start_date": "2027-01-04",
+    "default_hours_per_week": 6,
+    "overrides": [],
+    "deadline": null
+  },
+  "catalogue": [
+    {
+      "module_id": "M01",
+      "title": "FastAPI",
+      "skills": [
+        "FastAPI"
+      ],
+      "hours": 6,
+      "assessment_hours": 1,
+      "prerequisites": [],
+      "rubric_template_id": "R01",
+      "reviewer_role": "SME"
+    },
+    {
+      "module_id": "M02",
+      "title": "Docker",
+      "skills": [
+        "Docker"
+      ],
+      "hours": 6,
+      "assessment_hours": 1,
+      "prerequisites": [
+        "M01"
+      ],
+      "rubric_template_id": "R02",
+      "reviewer_role": "SME"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "JD001",
+      "version": "jd001"
+    },
+    {
+      "source_id": "CAT001",
+      "version": "cat001"
+    }
+  ]
+}

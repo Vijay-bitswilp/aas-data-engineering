@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "employee_id": "EMP003",
+  "scenario": "stack_shift",
+  "quality_status": "accepted",
+  "as_of": "2027-01-04T09:00:00+05:30",
+  "feature_version": "f-f23d580d8955bc4a88243f06",
+  "dataset_version": "d-d539c4f22d8db663c5faa29b",
+  "role_version": "jd005",
+  "catalogue_version": "cat001",
+  "features": {
+    "current_skills": {
+      "Docker": 2,
+      "Kubernetes": 0,
+      "OpenTelemetry": 1
+    },
+    "required_skills": {
+      "Docker": 2,
+      "Kubernetes": 2,
+      "OpenTelemetry": 3
+    },
+    "skill_gaps": [
+      {
+        "skill": "Kubernetes",
+        "gap": 2
+      },
+      {
+        "skill": "OpenTelemetry",
+        "gap": 2
+      }
+    ],
+    "fitment": 0.4444,
+    "feedback_severity": 2,
+    "unsaid_delta": [],
+    "promotion_gap": null,
+    "stack_delta": [
+      "Kubernetes",
+      "OpenTelemetry"
+    ],
+    "urgency": "high",
+    "weekly_learning_hours": 7.0
+  },
+  "capacity": {
+    "timezone": "Asia/Kolkata",
+    "start_date": "2027-01-04",
+    "default_hours_per_week": 7.0,
+    "overrides": [
+      {
+        "week_start": "2027-01-18",
+        "hours": 3.0
+      }
+    ],
+    "deadline": "2027-01-22"
+  },
+  "catalogue": [
+    {
+      "module_id": "M05",
+      "title": "Kubernetes Sandbox",
+      "skills": [
+        "Kubernetes"
+      ],
+      "hours": 4.0,
+      "assessment_hours": 1.0,
+      "prerequisites": [],
+      "rubric_template_id": "R05",
+      "reviewer_role": "SME"
+    },
+    {
+      "module_id": "M06",
+      "title": "OpenTelemetry Collector",
+      "skills": [
+        "OpenTelemetry"
+      ],
+      "hours": 4.0,
+      "assessment_hours": 1.0,
+      "prerequisites": [
+        "M05"
+      ],
+      "rubric_template_id": "R06",
+      "reviewer_role": "SME"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "JD005",
+      "version": "jd005"
+    },
+    {
+      "source_id": "CAT001",
+      "version": "cat001"
+    },
+    {
+      "source_id": "DOC004",
+      "version": "doc004"
+    },
+    {
+      "source_id": "WL004",
+      "version": "wl001"
+    }
+  ]
+}

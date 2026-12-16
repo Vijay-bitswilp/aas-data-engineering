@@ -1,0 +1,25 @@
+{
+  "record": {
+    "source": {
+      "source_id": "HR002",
+      "version": "hr001",
+      "effective_at": "2027-01-04T09:00:00+05:30",
+      "observed_at": "2027-01-04T09:00:00+05:30"
+    },
+    "employee_id": "EMP002",
+    "scenario": "promotion",
+    "team": "Data Platform",
+    "current_role_id": "ROLE_DATA_ENG",
+    "current_role_version": "jd002",
+    "role_id": "ROLE_SENIOR_DATA",
+    "role_version": "jd003",
+    "current_skills": {
+      "Python": 3,
+      "SQL": 2,
+      "Data Modelling": 1,
+      "Mentoring": 1
+    },
+    "shift": "rotational"
+  },
+  "request_id": "DEMO-INTAKE-EMP002"
+}
