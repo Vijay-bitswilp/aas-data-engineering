@@ -1,0 +1,302 @@
+{
+  "name": "AAS - W03 Validation Scheduling and Versioning",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "f0717790-7d17-457c-89a1-b97040aa64f0",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"plan_id\": \"PLAN-EMP001-112\"\n}",
+        "options": {}
+      },
+      "id": "504db594-efa8-41b2-b847-1c6d9ef059fd",
+      "name": "Run Inputs - Draft Plan ID",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const x=$input.first().json;if(!x.plan_id)throw new Error('Enter plan_id returned by W02.');return [{json:{plan_id:x.plan_id}}];"
+      },
+      "id": "598cd9e8-c71c-4500-980f-9af681f713cc",
+      "name": "Validate Plan ID",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        464,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "AAS_Plans",
+          "cachedResultName": "AAS_Plans"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "plan_id",
+              "keyValue": "={{ $json.plan_id }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "id": "222490f7-5760-49b0-9b07-d7531c1ce972",
+      "name": "Get Plan Versions",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        704,
+        0
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "function bodyOf(x){ return x && x.body !== undefined ? x.body : x; }\nfunction schedulePlan(plan, context, completedIds=[], fromDate=null, previousSchedule=null){\n const cat=new Map((context.catalogue||[]).map(m=>[m.module_id,m])); const selected=new Map((plan.selected_modules||[]).map(m=>[m.module_id,m]));\n if(!selected.size) throw new Error('Plan has no selected modules.');\n for(const [id,m] of selected){if(!cat.has(id))throw new Error('Unknown module '+id);for(const p of m.prerequisites||[]){if(!cat.has(p))throw new Error('Missing catalogue prerequisite '+p);if(!selected.has(p))throw new Error('Plan is missing prerequisite '+p+' for '+id);}}\n const visiting=new Set(),visited=new Set(),order=[];function dfs(id){if(visiting.has(id))throw new Error('Prerequisite cycle at '+id);if(visited.has(id))return;visiting.add(id);for(const p of selected.get(id).prerequisites||[])dfs(p);visiting.delete(id);visited.add(id);order.push(id);}for(const id of selected.keys())dfs(id);\n const cap=context.capacity; if(!cap||!cap.start_date)throw new Error('Context capacity.start_date is missing.');\n const toDate=s=>new Date(s+'T00:00:00Z'); const fmt=d=>d.toISOString().slice(0,10); const monday=d=>{const x=new Date(d);const day=(x.getUTCDay()+6)%7;x.setUTCDate(x.getUTCDate()-day);return x;};\n let start=toDate(cap.start_date); if(fromDate){const f=monday(toDate(fromDate));if(f>start)start=f;} const overrides=new Map((cap.overrides||[]).map(x=>[x.week_start,Number(x.hours)])); const defaultHours=Number(cap.default_hours_per_week); const weeks=[];for(let i=0;i<12;i++){const d=new Date(start);d.setUTCDate(d.getUTCDate()+i*7);const key=fmt(d);weeks.push({week_start:key,capacity:overrides.has(key)?overrides.get(key):defaultHours,used:0,items:[]});}\n const completed=new Set(completedIds||[]); const oldTasks=previousSchedule?.tasks||[]; const tasks=[];let cursor=0,sequence=0;\n for(const id of order){const m=cat.get(id);const chosen=selected.get(id);if(completed.has(id)){const old=oldTasks.filter(t=>t.module_id===id);tasks.push({module_id:id,title:m.title,status:'completed',preserved:true,segments:old.flatMap(t=>[...(t.segments||[]),...(t.learning_segments||[]),...(t.assessment_segments||[])]),learning_objectives:chosen.learning_objectives,assessment_rubric:chosen.assessment_rubric});continue;}\n function allocate(kind,hours){let remain=Number(hours||0);const segments=[];let first=null,last=null;if(remain===0)return {segments,first:null,last:null};for(let wi=cursor;wi<weeks.length&&remain>0;wi++){const w=weeks[wi],avail=Math.max(0,w.capacity-w.used);if(avail<=0)continue;const take=Math.min(remain,avail);sequence++;const seg={week_start:w.week_start,hours:Number(take.toFixed(2)),sequence,kind};w.used=Number((w.used+take).toFixed(2));w.items.push({module_id:id,kind,hours:seg.hours,sequence});segments.push(seg);if(first===null)first=w.week_start;last=w.week_start;remain=Number((remain-take).toFixed(6));cursor=wi;}if(remain>0.00001)throw new Error('Insufficient capacity within 12-week window to schedule '+id+' '+kind+'; remaining '+remain+' hours.');return {segments,first,last};}\n const learn=allocate('learning',m.hours);const assessment=allocate('assessment',m.assessment_hours);const end=assessment.last||learn.last; if(cap.deadline&&end&&end>cap.deadline)throw new Error('Schedule for '+id+' exceeds deadline '+cap.deadline+'.');tasks.push({module_id:id,title:m.title,status:'planned',prerequisites:m.prerequisites||[],learning_hours:m.hours,assessment_hours:m.assessment_hours,learning_objectives:chosen.learning_objectives,assessment_rubric:chosen.assessment_rubric,reviewer_role:m.reviewer_role,learning_segments:learn.segments,assessment_segments:assessment.segments,start_date:learn.first||assessment.first,end_date:end});}\n const weekly=weeks.map(w=>({week_start:w.week_start,capacity_hours:w.capacity,allocated_hours:Number(w.used.toFixed(2)),remaining_hours:Number((w.capacity-w.used).toFixed(2)),items:w.items}));return {timezone:cap.timezone,start_date:fmt(start),deadline:cap.deadline||null,total_hours:Number(tasks.reduce((s,t)=>s+(t.status==='completed'?0:Number(t.learning_hours||0)+Number(t.assessment_hours||0)),0).toFixed(2)),completed_module_ids:[...completed],ordered_module_ids:order,tasks,weekly};\n}\nconst rows=$input.all().map(x=>x.json).filter(x=>x.plan_id);if(!rows.length)throw new Error('No plan found for plan_id.');rows.sort((a,b)=>Number(b.version)-Number(a.version));const latest=rows[0];if(rows.some(r=>Number(r.version)>0))throw new Error('This plan already has a scheduled version. Create a new W02 draft instead of scheduling the same draft again.');if(latest.status!=='draft')throw new Error('Latest plan row is not a draft.');const plan=JSON.parse(latest.plan_json);const ctx=plan.context_snapshot;const schedule=schedulePlan(plan,ctx,[],null,null);const now=new Date().toISOString();const v=Number(latest.version)+1;const updated={...plan,status:'pending_review',schedule,scheduled_at:now};return [{json:{plan_id:latest.plan_id,employee_id:latest.employee_id,version:v,status:'pending_review',plan_json:JSON.stringify(updated),schedule_json:JSON.stringify(schedule),feature_version:latest.feature_version,dataset_version:latest.dataset_version,role_version:latest.role_version,catalogue_version:latest.catalogue_version,previous_version:Number(latest.version),request_id:'SCHED-'+$execution.id,created_at:now,updated_at:now,schedule}}];"
+      },
+      "id": "e06b3f35-63c3-464d-a5b1-a684430ec904",
+      "name": "Validate Draft and Build Schedule",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        944,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "AAS_Plans",
+          "cachedResultName": "AAS_Plans"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "plan_id": "={{ $json.plan_id }}",
+            "employee_id": "={{ $json.employee_id }}",
+            "version": "={{ $json.version }}",
+            "status": "={{ $json.status }}",
+            "plan_json": "={{ $json.plan_json }}",
+            "schedule_json": "={{ $json.schedule_json }}",
+            "feature_version": "={{ $json.feature_version }}",
+            "dataset_version": "={{ $json.dataset_version }}",
+            "role_version": "={{ $json.role_version }}",
+            "catalogue_version": "={{ $json.catalogue_version }}",
+            "previous_version": "={{ $json.previous_version }}",
+            "request_id": "={{ $json.request_id }}",
+            "created_at": "={{ $json.created_at }}",
+            "updated_at": "={{ $json.updated_at }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "b3dda93c-133e-4551-a55d-42ba494be684",
+      "name": "Insert Immutable Scheduled Version",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1184,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const x=$input.first().json;return [{json:{request_id:x.request_id,employee_id:x.employee_id,stage:'scheduling',status:'completed',timestamp:new Date().toISOString(),error_code:null,version:x.feature_version}}];"
+      },
+      "id": "e54e999a-2eff-4c4a-b1ff-5b247ffb0f76",
+      "name": "Build Scheduling Audit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1424,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $vars.AAS_API_BASE_URL + '/audit' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "ngrok-skip-browser-warning",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "e827983c-af89-4411-92e2-79ed904d3e68",
+      "name": "POST - Audit Scheduling",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1664,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LORX2oVGkplFH1X5",
+          "name": "AAS Operator Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const row=$items('Insert Immutable Scheduled Version')[0].json;const a=$input.first().json;return [{json:{plan_id:row.plan_id,employee_id:row.employee_id,version:row.version,status:row.status,feature_version:row.feature_version,schedule:JSON.parse(row.schedule_json),audit_response:a.body??a,next_step:'Use W04 for a real availability change or W05 for reviewer decisions.'}}];"
+      },
+      "id": "5366464c-35e7-4c28-984f-32b37cf954c1",
+      "name": "Scheduled Plan Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1904,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Inputs - Draft Plan ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Inputs - Draft Plan ID": {
+      "main": [
+        [
+          {
+            "node": "Validate Plan ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Plan ID": {
+      "main": [
+        [
+          {
+            "node": "Get Plan Versions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Plan Versions": {
+      "main": [
+        [
+          {
+            "node": "Validate Draft and Build Schedule",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Draft and Build Schedule": {
+      "main": [
+        [
+          {
+            "node": "Insert Immutable Scheduled Version",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert Immutable Scheduled Version": {
+      "main": [
+        [
+          {
+            "node": "Build Scheduling Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Scheduling Audit": {
+      "main": [
+        [
+          {
+            "node": "POST - Audit Scheduling",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST - Audit Scheduling": {
+      "main": [
+        [
+          {
+            "node": "Scheduled Plan Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "47d0c5c1-c842-4fa9-bad1-a88afbc00b52",
+  "meta": {
+    "instanceId": "067e42b50b096da28e57a1b0b6363ccbb3af5a21f380a2fe9e3e2af02c7c7637"
+  },
+  "nodeGroups": [],
+  "id": "TOMncYnCbyGYCfwD",
+  "tags": []
+}

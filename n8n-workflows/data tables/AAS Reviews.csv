@@ -1,0 +1,3 @@
+﻿id,review_id,plan_id,employee_id,reviewer_id,reviewer_role,decision,comments,rubric_scores_json,reviewed_at,plan_review_status,approved_roles_json,required_roles_json,plan_version,createdAt,updatedAt
+1,REV-102,PLAN-EMP001-99,EMP001,SME-DEMO-001,SME,approve,Reviewed the scheduled plan.,[],2026-12-17T19:37:53.944Z,approved,"[""SME""]","[""SME""]",1,2026-12-17T19:37:53.956Z,2026-12-17T19:37:53.956Z
+2,REV-115,PLAN-EMP001-112,EMP001,SME-DEMO-001,SME,approve,Reviewed the scheduled plan.,[],2026-12-17T20:04:26.242Z,approved,"[""SME""]","[""SME""]",1,2026-12-17T20:04:26.254Z,2026-12-17T20:04:26.254Z

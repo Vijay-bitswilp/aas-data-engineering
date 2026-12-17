@@ -1,0 +1,375 @@
+{
+  "name": "AAS - W05 Human Review and Approval",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ab228709-8563-4ebe-b2e3-4e6093e6034c",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"plan_id\": \"PLAN-EMP001-112\",\n  \"plan_version\": 1,\n  \"reviewer_id\": \"SME-DEMO-001\",\n  \"reviewer_role\": \"SME\",\n  \"decision\": \"approve\",\n  \"comments\": \"Reviewed the scheduled plan.\",\n  \"rubric_scores_json\": \"[]\"\n}",
+        "options": {}
+      },
+      "id": "fa4aba23-af4e-452c-8908-e2ce193c2147",
+      "name": "Run Inputs - Review Decision",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const x=$input.first().json;if(!x.plan_id||!Number.isInteger(Number(x.plan_version))||Number(x.plan_version)<1)throw new Error('Enter exact plan_id and plan_version (scheduled version >= 1).');if(!x.reviewer_id||!x.reviewer_role)throw new Error('Enter reviewer_id and reviewer_role.');if(!['approve','reject'].includes(x.decision))throw new Error('decision must be approve or reject.');if(x.decision==='reject'&&!String(x.comments||'').trim())throw new Error('Comments are required for a rejection.');let scores;try{scores=JSON.parse(x.rubric_scores_json||'[]');}catch(e){throw new Error('rubric_scores_json must be valid JSON array.');}if(!Array.isArray(scores))throw new Error('rubric_scores_json must be an array.');return [{json:{...x,plan_version:Number(x.plan_version),rubric_scores:scores}}];"
+      },
+      "id": "1dc123cf-2097-48eb-a20d-d2b182077b6c",
+      "name": "Validate Review Inputs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        464,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "AAS_Plans",
+          "cachedResultName": "AAS_Plans"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "plan_id",
+              "keyValue": "={{ $('Validate Review Inputs').first().json.plan_id }}"
+            },
+            {
+              "keyName": "version",
+              "keyValue": "={{ $('Validate Review Inputs').first().json.plan_version }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "id": "339e8e07-cded-4bda-9c6e-e2c7682a3305",
+      "name": "Get Exact Plan Version",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        704,
+        0
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "AAS_Reviews",
+          "cachedResultName": "AAS_Reviews"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "plan_id",
+              "keyValue": "={{ $('Validate Review Inputs').first().json.plan_id }}"
+            },
+            {
+              "keyName": "plan_version",
+              "keyValue": "={{ $('Validate Review Inputs').first().json.plan_version }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "id": "bcdbadd6-ebc5-4250-94a4-4fd011dbccc2",
+      "name": "Get Existing Reviews",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        944,
+        0
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "AAS_Reviewers",
+          "cachedResultName": "AAS_Reviewers"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "reviewer_id",
+              "keyValue": "={{ $('Validate Review Inputs').first().json.reviewer_id }}"
+            },
+            {
+              "keyName": "reviewer_role",
+              "keyValue": "={{ $('Validate Review Inputs').first().json.reviewer_role }}"
+            },
+            {
+              "keyName": "active",
+              "condition": "isTrue"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "id": "cf6c026d-1f19-48f5-a801-2c1e15aa5539",
+      "name": "Get Reviewer Allowlist",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1184,
+        0
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const inp=$items('Validate Review Inputs')[0].json;const plans=$items('Get Exact Plan Version').map(x=>x.json).filter(x=>x.plan_id);if(!plans.length)throw new Error('The exact plan_id/plan_version does not exist.');const row=plans[0];const plan=JSON.parse(row.plan_json);if(row.status==='draft')throw new Error('Draft plans cannot be reviewed. Run W03 first.');const allow=$items('Get Reviewer Allowlist').map(x=>x.json).filter(x=>x.reviewer_id);if(!allow.length)throw new Error('Reviewer is not active in AAS_Reviewers allowlist.');const modules=plan.selected_modules||[];const required=[...new Set(modules.map(m=>m.reviewer_role).filter(Boolean))];if(!required.includes(inp.reviewer_role))throw new Error('Reviewer role is not required by this plan. Required roles: '+required.join(', '));const existing=$items('Get Existing Reviews').map(x=>x.json).filter(x=>x.review_id);if(existing.some(r=>r.reviewer_role===inp.reviewer_role))throw new Error('A review already exists for this reviewer role and plan version. Create a new plan version for re-review.');for(const s of inp.rubric_scores){const m=modules.find(m=>m.module_id===s.module_id);if(!m)throw new Error('Rubric score references unknown module '+s.module_id);const c=(m.assessment_rubric?.criteria||[]).find(c=>c.dimension===s.dimension);if(!c)throw new Error('Rubric score references unknown criterion '+s.dimension);if(!Number.isFinite(Number(s.score))||Number(s.score)<0||Number(s.score)>100)throw new Error('Rubric score must be between 0 and 100.');}\nconst approved=new Set(existing.filter(r=>r.decision==='approve').map(r=>r.reviewer_role));if(inp.decision==='approve')approved.add(inp.reviewer_role);const rejected=inp.decision==='reject'||existing.some(r=>r.decision==='reject');const status=rejected?'rejected':required.every(r=>approved.has(r))?'approved':'pending';const now=new Date().toISOString();const reviewId='REV-'+($execution.id||Date.now().toString());return [{json:{review_id:reviewId,plan_id:row.plan_id,plan_version:row.version,employee_id:row.employee_id,reviewer_id:inp.reviewer_id,reviewer_role:inp.reviewer_role,decision:inp.decision,comments:inp.comments||'',rubric_scores_json:JSON.stringify(inp.rubric_scores),reviewed_at:now,plan_review_status:status,approved_roles_json:JSON.stringify([...approved]),required_roles_json:JSON.stringify(required),request_id:reviewId,feature_version:row.feature_version}}];"
+      },
+      "id": "3ac5d2b1-4ddf-4ac4-bd68-dff333472687",
+      "name": "Validate Reviewer and Aggregate Approval",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1424,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "AAS_Reviews",
+          "cachedResultName": "AAS_Reviews"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "review_id": "={{ $json.review_id }}",
+            "plan_id": "={{ $json.plan_id }}",
+            "plan_version": "={{ $json.plan_version }}",
+            "employee_id": "={{ $json.employee_id }}",
+            "reviewer_id": "={{ $json.reviewer_id }}",
+            "reviewer_role": "={{ $json.reviewer_role }}",
+            "decision": "={{ $json.decision }}",
+            "comments": "={{ $json.comments }}",
+            "rubric_scores_json": "={{ $json.rubric_scores_json }}",
+            "reviewed_at": "={{ $json.reviewed_at }}",
+            "plan_review_status": "={{ $json.plan_review_status }}",
+            "approved_roles_json": "={{ $json.approved_roles_json }}",
+            "required_roles_json": "={{ $json.required_roles_json }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "4012f326-5438-4e28-a7d1-66f6a551a3e8",
+      "name": "Insert Immutable Review Record",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1664,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const x=$input.first().json;return [{json:{request_id:x.review_id,employee_id:x.employee_id,stage:'review',status:'completed',timestamp:x.reviewed_at,error_code:null,version:String(x.plan_version)}}];"
+      },
+      "id": "0ecbd138-6256-495e-8d40-129df2ba50f8",
+      "name": "Build Review Audit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1904,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $vars.AAS_API_BASE_URL + '/audit' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "ngrok-skip-browser-warning",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "cb1ceed7-8d42-475a-a4fc-280daeb57da5",
+      "name": "POST - Audit Review",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2144,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LORX2oVGkplFH1X5",
+          "name": "AAS Operator Auth"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Inputs - Review Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Inputs - Review Decision": {
+      "main": [
+        [
+          {
+            "node": "Validate Review Inputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Review Inputs": {
+      "main": [
+        [
+          {
+            "node": "Get Exact Plan Version",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Exact Plan Version": {
+      "main": [
+        [
+          {
+            "node": "Get Existing Reviews",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Existing Reviews": {
+      "main": [
+        [
+          {
+            "node": "Get Reviewer Allowlist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Reviewer Allowlist": {
+      "main": [
+        [
+          {
+            "node": "Validate Reviewer and Aggregate Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Reviewer and Aggregate Approval": {
+      "main": [
+        [
+          {
+            "node": "Insert Immutable Review Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert Immutable Review Record": {
+      "main": [
+        [
+          {
+            "node": "Build Review Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Review Audit": {
+      "main": [
+        [
+          {
+            "node": "POST - Audit Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f70d9f80-5e7d-4229-ba7d-8ea325c46ddf",
+  "meta": {
+    "instanceId": "067e42b50b096da28e57a1b0b6363ccbb3af5a21f380a2fe9e3e2af02c7c7637"
+  },
+  "nodeGroups": [],
+  "id": "5q2uBcqTVFKmSBdo",
+  "tags": []
+}

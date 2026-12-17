@@ -1,0 +1,381 @@
+{
+  "name": "AAS - W04 Availability and Rescheduling",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "6079e610-4fba-47ec-b728-5be3cf32d0d7",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"plan_id\": \"PLAN-EMP001-112\",\n  \"event_id\": \"w04_emp001_availability_001\",\n  \"employee_id\": \"EMP001\",\n  \"reason\": \"release_crunch\",\n  \"occurred_at\": \"2027-01-08T10:00:00+05:30\",\n  \"overrides\": [\n    {\n      \"week_start\": \"2027-01-11\",\n      \"hours\": 1.5\n    }\n  ],\n  \"completed_module_ids\": []\n}",
+        "options": {}
+      },
+      "id": "048cb792-d7df-448f-b882-85fb6ad366ea",
+      "name": "Run Inputs - Availability and Completion",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const x=$input.first().json;if(!x.plan_id||!x.event_id||!x.employee_id||!x.reason||!x.occurred_at)throw new Error('Enter plan_id, event_id, employee_id, coded reason and offset-aware occurred_at.');if(!Array.isArray(x.overrides)||!x.overrides.length||x.overrides.length>12)throw new Error('overrides must contain 1 to 12 entries.');for(const o of x.overrides){if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(o.week_start)||!Number.isFinite(Number(o.hours))||Number(o.hours)<0||Number(o.hours)>168)throw new Error('Each override needs Monday week_start and finite hours 0..168.');const d=new Date(o.week_start+'T00:00:00Z');if(d.getUTCDay()!==1)throw new Error('week_start must be Monday: '+o.week_start);}return [{json:{plan_id:x.plan_id,event_id:x.event_id,employee_id:x.employee_id,reason:x.reason,occurred_at:x.occurred_at,overrides:x.overrides,completed_module_ids:x.completed_module_ids||[]}}];"
+      },
+      "id": "8304fe35-7f53-47cb-99f0-c06e0b8b2d1b",
+      "name": "Validate Availability Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        464,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $vars.AAS_API_BASE_URL + '/availability/events' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "ngrok-skip-browser-warning",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { event_id: $json.event_id, employee_id: $json.employee_id, overrides: $json.overrides, reason: $json.reason, occurred_at: $json.occurred_at } }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "195fd71f-35aa-491b-8ebb-d0e3e21cd9ab",
+      "name": "POST - Availability Event",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        704,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LORX2oVGkplFH1X5",
+          "name": "AAS Operator Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "function bodyOf(x){ return x && x.body !== undefined ? x.body : x; }\nconst r=$input.first().json,b=bodyOf(r),sc=r.statusCode??200;if(sc>=400)throw new Error('Availability API failed with HTTP '+sc+': '+JSON.stringify(b));if(b.quality_status!=='accepted'||!b.feature_version)throw new Error('Availability response is not a full accepted context.');return [{json:{context:b}}];"
+      },
+      "id": "272511e2-3377-4200-8e4d-254901a2f334",
+      "name": "Normalize Availability Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        944,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "AAS_Plans",
+          "cachedResultName": "AAS_Plans"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "plan_id",
+              "keyValue": "={{ $('Validate Availability Input').first().json.plan_id }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "id": "a586ed83-301a-4c3e-842e-dd4bfd4404e3",
+      "name": "Get Existing Plan Versions",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1184,
+        0
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "function bodyOf(x){ return x && x.body !== undefined ? x.body : x; }\nfunction schedulePlan(plan, context, completedIds=[], fromDate=null, previousSchedule=null){\n const cat=new Map((context.catalogue||[]).map(m=>[m.module_id,m])); const selected=new Map((plan.selected_modules||[]).map(m=>[m.module_id,m]));\n if(!selected.size) throw new Error('Plan has no selected modules.');\n for(const [id,m] of selected){if(!cat.has(id))throw new Error('Unknown module '+id);for(const p of m.prerequisites||[]){if(!cat.has(p))throw new Error('Missing catalogue prerequisite '+p);if(!selected.has(p))throw new Error('Plan is missing prerequisite '+p+' for '+id);}}\n const visiting=new Set(),visited=new Set(),order=[];function dfs(id){if(visiting.has(id))throw new Error('Prerequisite cycle at '+id);if(visited.has(id))return;visiting.add(id);for(const p of selected.get(id).prerequisites||[])dfs(p);visiting.delete(id);visited.add(id);order.push(id);}for(const id of selected.keys())dfs(id);\n const cap=context.capacity; if(!cap||!cap.start_date)throw new Error('Context capacity.start_date is missing.');\n const toDate=s=>new Date(s+'T00:00:00Z'); const fmt=d=>d.toISOString().slice(0,10); const monday=d=>{const x=new Date(d);const day=(x.getUTCDay()+6)%7;x.setUTCDate(x.getUTCDate()-day);return x;};\n let start=toDate(cap.start_date); if(fromDate){const f=monday(toDate(fromDate));if(f>start)start=f;} const overrides=new Map((cap.overrides||[]).map(x=>[x.week_start,Number(x.hours)])); const defaultHours=Number(cap.default_hours_per_week); const weeks=[];for(let i=0;i<12;i++){const d=new Date(start);d.setUTCDate(d.getUTCDate()+i*7);const key=fmt(d);weeks.push({week_start:key,capacity:overrides.has(key)?overrides.get(key):defaultHours,used:0,items:[]});}\n const completed=new Set(completedIds||[]); const oldTasks=previousSchedule?.tasks||[]; const tasks=[];let cursor=0,sequence=0;\n for(const id of order){const m=cat.get(id);const chosen=selected.get(id);if(completed.has(id)){const old=oldTasks.filter(t=>t.module_id===id);tasks.push({module_id:id,title:m.title,status:'completed',preserved:true,segments:old.flatMap(t=>[...(t.segments||[]),...(t.learning_segments||[]),...(t.assessment_segments||[])]),learning_objectives:chosen.learning_objectives,assessment_rubric:chosen.assessment_rubric});continue;}\n function allocate(kind,hours){let remain=Number(hours||0);const segments=[];let first=null,last=null;if(remain===0)return {segments,first:null,last:null};for(let wi=cursor;wi<weeks.length&&remain>0;wi++){const w=weeks[wi],avail=Math.max(0,w.capacity-w.used);if(avail<=0)continue;const take=Math.min(remain,avail);sequence++;const seg={week_start:w.week_start,hours:Number(take.toFixed(2)),sequence,kind};w.used=Number((w.used+take).toFixed(2));w.items.push({module_id:id,kind,hours:seg.hours,sequence});segments.push(seg);if(first===null)first=w.week_start;last=w.week_start;remain=Number((remain-take).toFixed(6));cursor=wi;}if(remain>0.00001)throw new Error('Insufficient capacity within 12-week window to schedule '+id+' '+kind+'; remaining '+remain+' hours.');return {segments,first,last};}\n const learn=allocate('learning',m.hours);const assessment=allocate('assessment',m.assessment_hours);const end=assessment.last||learn.last; if(cap.deadline&&end&&end>cap.deadline)throw new Error('Schedule for '+id+' exceeds deadline '+cap.deadline+'.');tasks.push({module_id:id,title:m.title,status:'planned',prerequisites:m.prerequisites||[],learning_hours:m.hours,assessment_hours:m.assessment_hours,learning_objectives:chosen.learning_objectives,assessment_rubric:chosen.assessment_rubric,reviewer_role:m.reviewer_role,learning_segments:learn.segments,assessment_segments:assessment.segments,start_date:learn.first||assessment.first,end_date:end});}\n const weekly=weeks.map(w=>({week_start:w.week_start,capacity_hours:w.capacity,allocated_hours:Number(w.used.toFixed(2)),remaining_hours:Number((w.capacity-w.used).toFixed(2)),items:w.items}));return {timezone:cap.timezone,start_date:fmt(start),deadline:cap.deadline||null,total_hours:Number(tasks.reduce((s,t)=>s+(t.status==='completed'?0:Number(t.learning_hours||0)+Number(t.assessment_hours||0)),0).toFixed(2)),completed_module_ids:[...completed],ordered_module_ids:order,tasks,weekly};\n}\nconst rows=$input.all().map(x=>x.json).filter(x=>x.plan_id);if(!rows.length)throw new Error('No plan found for supplied plan_id.');rows.sort((a,b)=>Number(b.version)-Number(a.version));const latest=rows[0];const inp=$items('Validate Availability Input')[0].json;const ctx=$items('Normalize Availability Context')[0].json.context;if(latest.employee_id!==inp.employee_id||ctx.employee_id!==inp.employee_id)throw new Error('employee_id does not match plan and availability context.');if(rows.some(r=>r.request_id===inp.event_id))throw new Error('This event_id already produced an application plan version. Data Engineering event replay is idempotent, but do not create a duplicate plan version; inspect the existing latest plan.');const plan=JSON.parse(latest.plan_json);const previous=JSON.parse(latest.schedule_json||'null')||plan.schedule||null;plan.context_snapshot=ctx;plan.versions={feature_version:ctx.feature_version,dataset_version:ctx.dataset_version,role_version:ctx.role_version,catalogue_version:ctx.catalogue_version};const schedule=schedulePlan(plan,ctx,inp.completed_module_ids,inp.occurred_at.slice(0,10),previous);const now=new Date().toISOString(),v=Number(latest.version)+1;plan.status='pending_review';plan.schedule=schedule;plan.rescheduled_at=now;plan.reschedule_event_id=inp.event_id;return [{json:{plan_id:latest.plan_id,employee_id:latest.employee_id,version:v,status:'pending_review',plan_json:JSON.stringify(plan),schedule_json:JSON.stringify(schedule),feature_version:ctx.feature_version,dataset_version:ctx.dataset_version,role_version:ctx.role_version,catalogue_version:ctx.catalogue_version,previous_version:Number(latest.version),request_id:inp.event_id,created_at:now,updated_at:now,schedule,previous_schedule:previous}}];"
+      },
+      "id": "f1230a43-15b5-49ca-847b-463d225e0e37",
+      "name": "Rebuild Remaining Schedule",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1424,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "AAS_Plans",
+          "cachedResultName": "AAS_Plans"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "plan_id": "={{ $json.plan_id }}",
+            "employee_id": "={{ $json.employee_id }}",
+            "version": "={{ $json.version }}",
+            "status": "={{ $json.status }}",
+            "plan_json": "={{ $json.plan_json }}",
+            "schedule_json": "={{ $json.schedule_json }}",
+            "feature_version": "={{ $json.feature_version }}",
+            "dataset_version": "={{ $json.dataset_version }}",
+            "role_version": "={{ $json.role_version }}",
+            "catalogue_version": "={{ $json.catalogue_version }}",
+            "previous_version": "={{ $json.previous_version }}",
+            "request_id": "={{ $json.request_id }}",
+            "created_at": "={{ $json.created_at }}",
+            "updated_at": "={{ $json.updated_at }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "d383eb9c-2754-42e1-a654-aa8f07f8b10c",
+      "name": "Insert Rescheduled Plan Version",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1664,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const x=$input.first().json;return [{json:{request_id:x.request_id,employee_id:x.employee_id,stage:'scheduling',status:'completed',timestamp:new Date().toISOString(),error_code:null,version:x.feature_version}}];"
+      },
+      "id": "26ef2825-9771-43c1-a5e9-4845da6c9e7f",
+      "name": "Build Availability Audit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1904,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $vars.AAS_API_BASE_URL + '/audit' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "ngrok-skip-browser-warning",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "e01f6aa4-acd3-4407-9c7f-d96e34549582",
+      "name": "POST - Audit Reschedule",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2144,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LORX2oVGkplFH1X5",
+          "name": "AAS Operator Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const row=$items('Insert Rescheduled Plan Version')[0].json;const built=$items('Rebuild Remaining Schedule')[0].json;const a=$input.first().json;const old=built.previous_schedule?.weekly||[];const next=built.schedule.weekly||[];const diff=next.map(w=>{const p=old.find(x=>x.week_start===w.week_start);return {week_start:w.week_start,previous_allocated_hours:p?.allocated_hours??null,new_allocated_hours:w.allocated_hours,delta_hours:p?Number((w.allocated_hours-p.allocated_hours).toFixed(2)):null,capacity_hours:w.capacity_hours};});return [{json:{plan_id:row.plan_id,employee_id:row.employee_id,version:row.version,status:row.status,feature_version:row.feature_version,schedule:JSON.parse(row.schedule_json),timeline_diff:diff,audit_response:a.body??a}}];"
+      },
+      "id": "b4718130-a8af-45c2-b401-772ab9ff68fa",
+      "name": "Reschedule Result and Timeline Diff",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2384,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Inputs - Availability and Completion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Inputs - Availability and Completion": {
+      "main": [
+        [
+          {
+            "node": "Validate Availability Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Availability Input": {
+      "main": [
+        [
+          {
+            "node": "POST - Availability Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST - Availability Event": {
+      "main": [
+        [
+          {
+            "node": "Normalize Availability Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Availability Context": {
+      "main": [
+        [
+          {
+            "node": "Get Existing Plan Versions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Existing Plan Versions": {
+      "main": [
+        [
+          {
+            "node": "Rebuild Remaining Schedule",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rebuild Remaining Schedule": {
+      "main": [
+        [
+          {
+            "node": "Insert Rescheduled Plan Version",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert Rescheduled Plan Version": {
+      "main": [
+        [
+          {
+            "node": "Build Availability Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Availability Audit": {
+      "main": [
+        [
+          {
+            "node": "POST - Audit Reschedule",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST - Audit Reschedule": {
+      "main": [
+        [
+          {
+            "node": "Reschedule Result and Timeline Diff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "fb1637f0-d4c0-4e89-973c-9964e41c12c2",
+  "meta": {
+    "instanceId": "067e42b50b096da28e57a1b0b6363ccbb3af5a21f380a2fe9e3e2af02c7c7637"
+  },
+  "nodeGroups": [],
+  "id": "C8bgm9BeUVpWMK7m",
+  "tags": []
+}

@@ -1,0 +1,301 @@
+{
+  "name": "AAS - W06 Manual Monitoring and Drift Check",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "71330095-513f-4682-827e-c8812a036dc4",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"employee_id\": \"EMP001\",\n  \"request_id\": \"w06_emp001_drift_001\"\n}",
+        "options": {}
+      },
+      "id": "a8cada6b-7607-46f8-af18-cd0559a477a4",
+      "name": "Run Inputs - Drift Check",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const x=$input.first().json;if(!x.employee_id)throw new Error('Enter employee_id.');return [{json:{employee_id:x.employee_id,request_id:x.request_id||('DRIFT-'+$execution.id)}}];"
+      },
+      "id": "091ade74-81bc-4f9d-98e3-6b828a11271f",
+      "name": "Validate Drift Check Inputs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        464,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "AAS_Plans",
+          "cachedResultName": "AAS_Plans"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "employee_id",
+              "keyValue": "={{ $('Validate Drift Check Inputs').first().json.employee_id }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "id": "8e3b20d7-795c-49e1-a676-29a01799ebad",
+      "name": "Get Employee Plan Versions",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        704,
+        0
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "url": "={{ $vars.AAS_API_BASE_URL + '/employees/' + encodeURIComponent($('Validate Drift Check Inputs').first().json.employee_id) + '/context' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "ngrok-skip-browser-warning",
+              "value": "true"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "57a877c4-6279-47e3-8527-5715d0f68b67",
+      "name": "GET - Current Employee Context",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        944,
+        0
+      ],
+      "executeOnce": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LORX2oVGkplFH1X5",
+          "name": "AAS Operator Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "function bodyOf(x){ return x && x.body !== undefined ? x.body : x; }\nconst rows=$items('Get Employee Plan Versions').map(x=>x.json).filter(x=>x.plan_id);if(!rows.length)throw new Error('No persisted plan exists for employee.');rows.sort((a,b)=>Number(b.version)-Number(a.version));const latest=rows[0];const r=$input.first().json,ctx=bodyOf(r),sc=r.statusCode??200;if(sc>=400)throw new Error('Context API failed with HTTP '+sc+': '+JSON.stringify(ctx));const p=JSON.parse(latest.plan_json);const old=p.versions||{};const differences=[];for(const k of ['feature_version','dataset_version','role_version','catalogue_version']){if(old[k]!==ctx[k])differences.push({field:k,planned:old[k]??null,current:ctx[k]??null});}const status=differences.length?'pending':'completed';return [{json:{request_id:$items('Validate Drift Check Inputs')[0].json.request_id,employee_id:ctx.employee_id,plan_id:latest.plan_id,plan_version:latest.version,plan_status:latest.status,drift_detected:differences.length>0,differences,planned_versions:old,current_versions:{feature_version:ctx.feature_version,dataset_version:ctx.dataset_version,role_version:ctx.role_version,catalogue_version:ctx.catalogue_version},audit:{request_id:$items('Validate Drift Check Inputs')[0].json.request_id,employee_id:ctx.employee_id,stage:'workflow',status,error_code:differences.length?'PLAN_CONTEXT_DRIFT':null,timestamp:new Date().toISOString(),version:ctx.feature_version}}}];"
+      },
+      "id": "41459ff4-da56-47b6-ad5d-1aacce5af006",
+      "name": "Compare Plan and Data Versions",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1184,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:$input.first().json.audit}];"
+      },
+      "id": "cd36fe97-f54f-4e40-aa0d-f0e37cc34902",
+      "name": "Build Drift Audit Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1424,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $vars.AAS_API_BASE_URL + '/audit' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "ngrok-skip-browser-warning",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "73f86508-0e5f-4273-a957-aad8ff6f2702",
+      "name": "POST - Audit Drift Check",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1664,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LORX2oVGkplFH1X5",
+          "name": "AAS Operator Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const a=$input.first().json;const r=$items('Compare Plan and Data Versions')[0].json;return [{json:{...r,audit_response:a.body??a,recommendation:r.drift_detected?'Do not auto-approve the existing plan. Review differences and run W02/W03 to generate a new version.':'Plan versions match the current Data Engineering context.'}}];"
+      },
+      "id": "30cf159d-2330-4a72-a72d-c47c982eb151",
+      "name": "Drift Check Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1904,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Inputs - Drift Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Inputs - Drift Check": {
+      "main": [
+        [
+          {
+            "node": "Validate Drift Check Inputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Drift Check Inputs": {
+      "main": [
+        [
+          {
+            "node": "Get Employee Plan Versions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Employee Plan Versions": {
+      "main": [
+        [
+          {
+            "node": "GET - Current Employee Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET - Current Employee Context": {
+      "main": [
+        [
+          {
+            "node": "Compare Plan and Data Versions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compare Plan and Data Versions": {
+      "main": [
+        [
+          {
+            "node": "Build Drift Audit Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Drift Audit Request": {
+      "main": [
+        [
+          {
+            "node": "POST - Audit Drift Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST - Audit Drift Check": {
+      "main": [
+        [
+          {
+            "node": "Drift Check Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "63363412-e201-4929-9f8c-03288c5556ec",
+  "meta": {
+    "instanceId": "067e42b50b096da28e57a1b0b6363ccbb3af5a21f380a2fe9e3e2af02c7c7637"
+  },
+  "nodeGroups": [],
+  "id": "O0ZfjXUZuE1ZJDPj",
+  "tags": []
+}

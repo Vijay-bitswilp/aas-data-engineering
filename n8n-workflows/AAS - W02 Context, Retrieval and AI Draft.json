@@ -1,0 +1,587 @@
+{
+  "name": "AAS - W02 Context, Retrieval and AI Draft",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "7deb8a45-763e-464d-9813-dab4dde25a8e",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"employee_id\": \"EMP001\",\n  \"query\": \"What are the Week 1 expectations for FastAPI and Docker?\",\n  \"as_of\": \"2027-01-04T09:00:00+05:30\",\n  \"dataset_version\": \"d001\",\n  \"top_k\": 5\n}",
+        "options": {}
+      },
+      "id": "997a4130-d02d-45a4-8b13-a8ac430f887c",
+      "name": "Run Inputs - Employee and Learning Query",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const x=$input.first().json;\nif(!x.employee_id) throw new Error('Enter employee_id.');\nif(!x.query || !x.query.trim() || x.query.length>1000) throw new Error('Enter a nonblank retrieval query of at most 1000 characters.');\nconst y={employee_id:x.employee_id,query:x.query.trim(),top_k:Number(x.top_k||5)};\nif(!Number.isInteger(y.top_k)||y.top_k<1||y.top_k>20) throw new Error('top_k must be an integer from 1 to 20.');\nif(x.as_of) y.as_of=x.as_of; if(x.dataset_version) y.dataset_version=x.dataset_version;\nreturn [{json:y}];"
+      },
+      "id": "9cc0e87e-f3e5-4515-9931-61a2569fbe71",
+      "name": "Validate W02 Inputs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        464,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $vars.AAS_API_BASE_URL + '/employees/' + encodeURIComponent($json.employee_id) + '/context' + ($items('Validate W02 Inputs')[0].json.as_of ? '?as_of=' + encodeURIComponent($items('Validate W02 Inputs')[0].json.as_of) : '') + ($items('Validate W02 Inputs')[0].json.dataset_version ? (($items('Validate W02 Inputs')[0].json.as_of ? '&' : '?') + 'dataset_version=' + encodeURIComponent($items('Validate W02 Inputs')[0].json.dataset_version)) : '') }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "ngrok-skip-browser-warning",
+              "value": "true"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "df9ffc83-ee61-4f68-a7fc-f6ab2f8fd457",
+      "name": "GET - Employee Context",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        704,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LORX2oVGkplFH1X5",
+          "name": "AAS Operator Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "function bodyOf(x){ return x && x.body !== undefined ? x.body : x; }\nconst r=$input.first().json; const ctx=bodyOf(r); const sc=r.statusCode??200;\nif(sc>=400) throw new Error('Context API failed with HTTP '+sc+': '+JSON.stringify(ctx));\nif(ctx.quality_status!=='accepted') throw new Error('Context is not accepted.');\nconst q=$items('Validate W02 Inputs')[0].json;\nreturn [{json:{employee_id:ctx.employee_id,query:q.query,top_k:q.top_k,as_of:ctx.as_of,_context:ctx}}];"
+      },
+      "id": "59add503-17eb-43bf-8561-deaef91b2fd6",
+      "name": "Build Retrieval Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        944,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $vars.AAS_API_BASE_URL + '/retrieve' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "ngrok-skip-browser-warning",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { employee_id: $json.employee_id, query: $json.query, top_k: $json.top_k, as_of: $json.as_of } }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "39c7750b-9592-4988-b5c8-8b85d578e6ab",
+      "name": "POST - Semantic Evidence Retrieval",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1184,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LORX2oVGkplFH1X5",
+          "name": "AAS Operator Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "function bodyOf(x){ return x && x.body !== undefined ? x.body : x; }\nconst r=$input.first().json; const b=bodyOf(r); const sc=r.statusCode??200;\nif(sc>=400) throw new Error('Retrieval API failed with HTTP '+sc+': '+JSON.stringify(b));\nif(!Array.isArray(b.documents)) throw new Error('Retrieval response must contain documents[].');\nconst ctx=$items('Build Retrieval Request')[0].json._context;\nconst docs=b.documents;\nconst allowed=ctx.catalogue.map(m=>({module_id:m.module_id,title:m.title,skills:m.skills,hours:m.hours,assessment_hours:m.assessment_hours,prerequisites:m.prerequisites,rubric_template_id:m.rubric_template_id,reviewer_role:m.reviewer_role}));\nconst prompt=`You are generating a draft employee learning plan for an academic prototype. Use ONLY the supplied employee context, catalogue and retrieved evidence. Do not invent module IDs, rubric template IDs, source IDs, skill levels, deadlines or capacity. Select catalogue modules that address the employee's positive skill gaps, promotion_gap or stack_delta and include the full transitive prerequisite closure. Return ONLY valid JSON matching this shape: {\\\"rationale\\\":string,\\\"selected_modules\\\":[{\\\"module_id\\\":string,\\\"learning_objectives\\\":[string,string],\\\"rubric_criteria\\\":[{\\\"dimension\\\":string,\\\"description\\\":string,\\\"points\\\":number}],\\\"evidence_refs\\\":[{\\\"source_id\\\":string,\\\"version\\\":string}]}]}. Each selected module must be from catalogue. Each module must have 2-5 learning objectives and 2-5 rubric criteria. Rubric criterion points must be positive and sum to 100 for each module. Use only evidence_refs that exactly match retrieved documents' source_id/version. The catalogue exposes rubric_template_id and reviewer_role but not the source template's full text; therefore label criteria as generated draft criteria aligned to the module and do not claim they reproduce unseen template dimensions.\nEMPLOYEE CONTEXT: ${JSON.stringify(ctx)}\nALLOWED CATALOGUE: ${JSON.stringify(allowed)}\nRETRIEVED EVIDENCE: ${JSON.stringify(docs)}`;\nreturn [{json:{employee_id:ctx.employee_id,context:ctx,documents:docs,gemini_request:{model:'gemini-3.6-flash',input:prompt,store:false,response_format:{type:'text',mime_type:'application/json',schema:{type:'object',properties:{rationale:{type:'string'},selected_modules:{type:'array',items:{type:'object',properties:{module_id:{type:'string'},learning_objectives:{type:'array',items:{type:'string'}},rubric_criteria:{type:'array',items:{type:'object',properties:{dimension:{type:'string'},description:{type:'string'},points:{type:'number'}},required:['dimension','description','points']}},evidence_refs:{type:'array',items:{type:'object',properties:{source_id:{type:'string'},version:{type:'string'}},required:['source_id','version']}}},required:['module_id','learning_objectives','rubric_criteria','evidence_refs']}}},required:['rationale','selected_modules']}}}}}];"
+      },
+      "id": "13af50f3-d027-44ac-aca9-499c79fc4c26",
+      "name": "Build Gemini Generation Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1424,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "ngrok-skip-browser-warning",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.gemini_request }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 120000
+        }
+      },
+      "id": "a548e25f-8199-4047-91e9-5ad8f6459dfd",
+      "name": "POST - Gemini Generate Content",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1664,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "x0EVAXlcIGrEpc4o",
+          "name": "Gemini API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "function bodyOf(x){ return x && x.body !== undefined ? x.body : x; }\nconst r=$input.first().json; const b=bodyOf(r); const sc=r.statusCode??200;\nif(sc>=400) throw new Error('Gemini API failed with HTTP '+sc+': '+JSON.stringify(b));\nif(b.status && b.status!=='completed') throw new Error('Gemini interaction did not complete. Status: '+b.status); const modelStep=(b.steps||[]).filter(s=>s.type==='model_output').slice(-1)[0]; const txt=(modelStep?.content||[]).filter(c=>c.type==='text').map(c=>c.text||'').join('').trim();\nif(!txt) throw new Error('Gemini returned no candidate text. Check Gemini credential, quota and model availability.');\nlet ai; try{ai=JSON.parse(txt.replace(/^```(?:json)?\\s*/i,'').replace(/```$/,'').trim());}catch(e){throw new Error('Gemini response was not valid JSON: '+txt.slice(0,1000));}\nconst ctx=$items('Build Gemini Generation Request')[0].json.context; const docs=$items('Build Gemini Generation Request')[0].json.documents;\nif(!Array.isArray(ai.selected_modules)||!ai.selected_modules.length) throw new Error('AI plan must contain at least one selected_modules entry.');\nconst cat=new Map(ctx.catalogue.map(m=>[m.module_id,m])); const selected=new Map();\nfor(const a of ai.selected_modules){ if(!cat.has(a.module_id)) throw new Error('AI invented unknown module_id: '+a.module_id); if(selected.has(a.module_id)) throw new Error('Duplicate module_id: '+a.module_id); const m=cat.get(a.module_id); if(!Array.isArray(a.learning_objectives)||a.learning_objectives.length<2) throw new Error('Module '+a.module_id+' needs at least two learning objectives.'); if(!Array.isArray(a.rubric_criteria)||a.rubric_criteria.length<2) throw new Error('Module '+a.module_id+' needs at least two rubric criteria.'); const sum=a.rubric_criteria.reduce((s,c)=>s+Number(c.points||0),0); if(a.rubric_criteria.some(c=>!c.dimension||!c.description||!(Number(c.points)>0))||sum!==100) throw new Error('Rubric criteria for '+a.module_id+' must have positive points summing to 100.'); const refs=a.evidence_refs||[]; for(const ref of refs){if(!docs.some(d=>d.source_id===ref.source_id&&d.version===ref.version)) throw new Error('Unknown evidence reference for '+a.module_id+': '+JSON.stringify(ref));} selected.set(a.module_id,{...a,...m,assessment_rubric:{template_id:m.rubric_template_id,reviewer_role:m.reviewer_role,criteria:a.rubric_criteria,pass_mark:70,origin:'AI-generated draft aligned to catalogue metadata; full source rubric dimensions are not exposed by Data Engineering API.'}}); }\nfor(const [id,m] of selected){ for(const pre of m.prerequisites||[]){if(!cat.has(pre)) throw new Error('Catalogue references missing prerequisite '+pre+' for '+id); if(!selected.has(pre)) throw new Error('AI omitted prerequisite '+pre+' required by '+id+'. Regenerate the plan with full prerequisite closure.');}}\nconst visiting=new Set(),visited=new Set(); function dfs(id){if(visiting.has(id))throw new Error('Prerequisite cycle detected at '+id);if(visited.has(id))return;visiting.add(id);for(const p of selected.get(id).prerequisites||[])dfs(p);visiting.delete(id);visited.add(id);} for(const id of selected.keys())dfs(id);\nconst ordered=[...visited].map(id=>selected.get(id)); const execId=$execution.id||Date.now().toString(); const planId=('PLAN-'+ctx.employee_id+'-'+execId).replace(/[^A-Za-z0-9_.-]/g,'-').slice(0,64); const now=new Date().toISOString();\nconst plan={schema_version:'1.0',plan_id:planId,employee_id:ctx.employee_id,scenario:ctx.scenario,status:'draft',generated_at:now,rationale:ai.rationale||'',versions:{feature_version:ctx.feature_version,dataset_version:ctx.dataset_version,role_version:ctx.role_version,catalogue_version:ctx.catalogue_version},context_snapshot:ctx,evidence:docs.map(d=>({source_id:d.source_id,version:d.version,type:d.type})),selected_modules:ordered};\nreturn [{json:{plan_id:planId,employee_id:ctx.employee_id,version:0,status:'draft',plan_json:JSON.stringify(plan),schedule_json:'',feature_version:ctx.feature_version,dataset_version:ctx.dataset_version,role_version:ctx.role_version,catalogue_version:ctx.catalogue_version,previous_version:-1,request_id:'GEN-'+execId,created_at:now,updated_at:now,plan}}];"
+      },
+      "id": "ab283be4-0a01-48a0-9aec-543a088d084d",
+      "name": "Parse and Validate AI Plan",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1904,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "AAS_Plans",
+          "cachedResultName": "AAS_Plans"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "plan_id": "={{ $json.plan_id }}",
+            "employee_id": "={{ $json.employee_id }}",
+            "version": "={{ $json.version }}",
+            "status": "={{ $json.status }}",
+            "plan_json": "={{ $json.plan_json }}",
+            "schedule_json": "={{ $json.schedule_json }}",
+            "feature_version": "={{ $json.feature_version }}",
+            "dataset_version": "={{ $json.dataset_version }}",
+            "role_version": "={{ $json.role_version }}",
+            "catalogue_version": "={{ $json.catalogue_version }}",
+            "previous_version": "={{ $json.previous_version }}",
+            "request_id": "={{ $json.request_id }}",
+            "created_at": "={{ $json.created_at }}",
+            "updated_at": "={{ $json.updated_at }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "plan_id",
+              "displayName": "plan_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "employee_id",
+              "displayName": "employee_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "plan_json",
+              "displayName": "plan_json",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "schedule_json",
+              "displayName": "schedule_json",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "feature_version",
+              "displayName": "feature_version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "dataset_version",
+              "displayName": "dataset_version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "role_version",
+              "displayName": "role_version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "catalogue_version",
+              "displayName": "catalogue_version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "request_id",
+              "displayName": "request_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "version",
+              "displayName": "version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "previous_version",
+              "displayName": "previous_version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "1e6f3800-72cb-4df4-8caf-2649eb7b59b9",
+      "name": "Insert Draft Plan Version",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2144,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const row=$input.first().json; const p=JSON.parse(row.plan_json);\nreturn [{json:{request_id:row.request_id,employee_id:row.employee_id,stage:'generation',status:'completed',timestamp:new Date().toISOString(),error_code:null,version:row.feature_version,plan_id:row.plan_id,plan_version:row.version}}];"
+      },
+      "id": "ab3c2845-5232-4c1b-824f-e36b3ff77061",
+      "name": "Build Generation Audit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2384,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $vars.AAS_API_BASE_URL + '/audit' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "ngrok-skip-browser-warning",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {\n  request_id: \"w02_emp001_generation_test_001\",\n  employee_id: $json.employee_id,\n  stage: $json.stage,\n  status: $json.status,\n  timestamp: \"2027-01-04T09:00:00+05:30\"\n} }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "38823230-b4b1-42b1-93b6-11844e7cfe4c",
+      "name": "POST - Audit Generation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2624,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LORX2oVGkplFH1X5",
+          "name": "AAS Operator Auth"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Inputs - Employee and Learning Query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Inputs - Employee and Learning Query": {
+      "main": [
+        [
+          {
+            "node": "Validate W02 Inputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate W02 Inputs": {
+      "main": [
+        [
+          {
+            "node": "GET - Employee Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET - Employee Context": {
+      "main": [
+        [
+          {
+            "node": "Build Retrieval Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Retrieval Request": {
+      "main": [
+        [
+          {
+            "node": "POST - Semantic Evidence Retrieval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST - Semantic Evidence Retrieval": {
+      "main": [
+        [
+          {
+            "node": "Build Gemini Generation Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Gemini Generation Request": {
+      "main": [
+        [
+          {
+            "node": "POST - Gemini Generate Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST - Gemini Generate Content": {
+      "main": [
+        [
+          {
+            "node": "Parse and Validate AI Plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse and Validate AI Plan": {
+      "main": [
+        [
+          {
+            "node": "Insert Draft Plan Version",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert Draft Plan Version": {
+      "main": [
+        [
+          {
+            "node": "Build Generation Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Generation Audit": {
+      "main": [
+        [
+          {
+            "node": "POST - Audit Generation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a70136dc-666b-4068-840a-7533808c973d",
+  "meta": {
+    "instanceId": "067e42b50b096da28e57a1b0b6363ccbb3af5a21f380a2fe9e3e2af02c7c7637"
+  },
+  "nodeGroups": [],
+  "id": "w7K1JdVa80ySFVpA",
+  "tags": []
+}

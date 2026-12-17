@@ -1,0 +1,98 @@
+{
+  "name": "AAS - W00 API Connectivity Check",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "90e8bb5f-7040-4ee0-9457-d5aaca86b7bb",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $vars.AAS_API_BASE_URL + '/health' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "ngrok-skip-browser-warning",
+              "value": "true"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "id": "2bfd765c-40fb-432d-9213-95347a96bafa",
+      "name": "GET - Data Engineering Health",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        256,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "function bodyOf(x){ return x && x.body !== undefined ? x.body : x; }\nconst r=$input.first().json,b=bodyOf(r),sc=r.statusCode??200;if(sc!==200||b.status!=='ok')throw new Error('Data Engineering health check failed. HTTP '+sc+' body='+JSON.stringify(b));return [{json:{status:'healthy',api_base_url:$vars.AAS_API_BASE_URL,response:b,ready_for_authenticated_checks:true}}];"
+      },
+      "id": "a9c63263-3d41-409f-bb01-7f6155aa87ef",
+      "name": "Validate Health Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        528,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "GET - Data Engineering Health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET - Data Engineering Health": {
+      "main": [
+        [
+          {
+            "node": "Validate Health Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "12f84c98-72ea-4bf0-8070-2953c5ace80e",
+  "meta": {
+    "instanceId": "067e42b50b096da28e57a1b0b6363ccbb3af5a21f380a2fe9e3e2af02c7c7637"
+  },
+  "nodeGroups": [],
+  "id": "mn25cmzxld1Ojtpq",
+  "tags": []
+}

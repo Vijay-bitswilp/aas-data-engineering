@@ -1,0 +1,263 @@
+{
+  "name": "AAS - W01 Intake and Quality Gates",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "748ecf76-2601-4e56-93d1-87f53cb3a8f5",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"request_id\": \"req_w01_emp001_001\",\n  \"record\": {\n    \"source\": {\n      \"source_id\": \"HR001\",\n      \"version\": \"hr001\",\n      \"effective_at\": \"2027-01-04T09:00:00+05:30\",\n      \"observed_at\": \"2027-01-04T09:00:00+05:30\"\n    },\n    \"employee_id\": \"EMP001\",\n    \"scenario\": \"onboarding\",\n    \"team\": \"API Enablement\",\n    \"current_role_id\": null,\n    \"current_role_version\": null,\n    \"role_id\": \"ROLE_API_DEV\",\n    \"role_version\": \"jd001\",\n    \"current_skills\": {\n      \"Python\": 3,\n      \"FastAPI\": 1,\n      \"Docker\": 0\n    },\n    \"shift\": \"general\"\n  }\n}",
+        "options": {}
+      },
+      "id": "0a841abe-83e2-405c-88f8-f9ed2840b754",
+      "name": "Run Inputs - Enter Intake Record",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const x=$input.first().json;\nif(!x.request_id || typeof x.request_id!=='string') throw new Error('Enter a unique request_id in Run Inputs. Reuse it only when retrying the exact same intake body.');\nif(!x.record || typeof x.record!=='object' || Array.isArray(x.record) || Object.keys(x.record).length===0) throw new Error('Paste the complete employee record object into Run Inputs.record.');\nif(!x.record.employee_id || !x.record.source || !x.record.source.source_id || !x.record.source.version) throw new Error('record must include employee_id and source.source_id/source.version.');\nreturn [{json:{request_id:x.request_id,record:x.record}}];"
+      },
+      "id": "4e7cd5a3-f83e-435e-9f6a-cac7db6890ef",
+      "name": "Validate Intake Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        464,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $vars.AAS_API_BASE_URL + '/ingest' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "ngrok-skip-browser-warning",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "fcb3e230-0723-4d53-8d6c-35c654adcb36",
+      "name": "POST - Data Engineering Ingest",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        704,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LORX2oVGkplFH1X5",
+          "name": "AAS Operator Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "function bodyOf(x){ return x && x.body !== undefined ? x.body : x; }\nconst r=$input.first().json; const b=bodyOf(r); const sc=r.statusCode ?? 200;\nif(sc>=400) throw new Error('Ingest API failed with HTTP '+sc+': '+JSON.stringify(b));\nif(!['accepted','quarantined'].includes(b.quality_status)) throw new Error('Unexpected ingest response: '+JSON.stringify(b));\nconst inp=$items('Validate Intake Input')[0].json;\nreturn [{json:{request_id:inp.request_id,employee_id:b.employee_id ?? inp.record.employee_id ?? null,quality_status:b.quality_status,issues:b.issues ?? [],feature_version:b.feature_version ?? null,stage:b.quality_status==='accepted'?'ingestion':'quality',status:b.quality_status==='accepted'?'accepted':'quarantined',error_code:(b.issues||[])[0]?.code ?? null,version:b.feature_version ?? null}}];"
+      },
+      "id": "b04c72ea-a28c-4d8f-bf31-6d680f1467c2",
+      "name": "Normalize and Classify Intake",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        944,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const x=$input.first().json;\nreturn [{json:{request_id:x.request_id,employee_id:x.employee_id,stage:x.stage,status:x.status,timestamp:new Date().toISOString(),error_code:x.error_code,version:x.version}}];"
+      },
+      "id": "5758e8a3-912e-417f-ae12-1b073832d089",
+      "name": "Build Data Engineering Audit Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1184,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $vars.AAS_API_BASE_URL + '/audit' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "ngrok-skip-browser-warning",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "cd621e4d-3a04-4ca9-a38e-15c23d2f6d71",
+      "name": "POST - Data Engineering Audit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1424,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LORX2oVGkplFH1X5",
+          "name": "AAS Operator Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const audit=$input.first().json; const intake=$items('Normalize and Classify Intake')[0].json;\nreturn [{json:{...intake,audit_response:audit.body ?? audit,next_step:intake.quality_status==='accepted'?'Run W02 for this employee':'Quarantined: correct the source record and submit a new source version'}}];"
+      },
+      "id": "bbf89766-7b1b-42f2-84e7-e1d7e7c59632",
+      "name": "Intake Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1664,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Inputs - Enter Intake Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Inputs - Enter Intake Record": {
+      "main": [
+        [
+          {
+            "node": "Validate Intake Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Intake Input": {
+      "main": [
+        [
+          {
+            "node": "POST - Data Engineering Ingest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST - Data Engineering Ingest": {
+      "main": [
+        [
+          {
+            "node": "Normalize and Classify Intake",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize and Classify Intake": {
+      "main": [
+        [
+          {
+            "node": "Build Data Engineering Audit Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Data Engineering Audit Payload": {
+      "main": [
+        [
+          {
+            "node": "POST - Data Engineering Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST - Data Engineering Audit": {
+      "main": [
+        [
+          {
+            "node": "Intake Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5d99d3fd-6c7a-4090-8979-0f3e58162e01",
+  "meta": {
+    "instanceId": "067e42b50b096da28e57a1b0b6363ccbb3af5a21f380a2fe9e3e2af02c7c7637"
+  },
+  "nodeGroups": [],
+  "id": "BeTqTRNbTE81IVRl",
+  "tags": []
+}
