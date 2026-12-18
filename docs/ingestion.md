@@ -21,7 +21,7 @@ The first invocation publishes the checked-in `d001` bundle with EMP004 sent as 
 | `silver/batches/d001/document_reconciliation.parquet` | Accepted evidence links with skill, reconciliation status and role/matrix provenance |
 | `silver/batches/d001/olap.duckdb` | Materialized `employees`, `records`, `document_chunks` and `document_reconciliation` tables |
 | `ingestion/audit.jsonl` | Structured stage events with UTC time, dataset version, status, per-category counts and issue codes or retry attempt where applicable |
-
+   
 The ingestion directories are private to the current OS user. Bronze and quarantine files are written with owner-only permissions. The Phase 1 `smoke` command retains its own paths.
 
 For a custom batch, supply a JSON bundle and document directory. Repeat `--employee` for extra single-employee JSON inputs. Referenced files must be local UTF-8 Markdown under the document directory, up to 128 KiB. The archive stores exact bytes for successfully acquired files, including documents with invalid text encoding. Missing, unreadable and oversized documents receive reason codes and keep their source manifest record.

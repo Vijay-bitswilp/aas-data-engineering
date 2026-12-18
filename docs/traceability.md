@@ -11,7 +11,7 @@ The original BITS assignment assigns 30% to Tasks 2–3 and 20% to Task 4. Tasks
 | Task 6 · Versioning, Orchestration and Demo, 15% shared | [x] Source-to-release lineage, staged activation and rollback, shared audit, drift review signals, actual Compose deployment, persistence and HTTP demo | Application orchestration and combined final demo |
 
 ## Phase 1 verification
-
+   
 - Python 3.12.3. `python -m pytest -q` reported **16 passed**.
 - `aas-data smoke` wrote dataset `d001` with Bronze SHA-256 `b4ee6bec5ac312685952c147fe77cfa32b822bee5323cbc26fa0eb20742423f3`. Bronze contains the three valid structured records and the separate malformed fixture.
 - Parquet and DuckDB each contain EMP001, EMP002 and EMP003. DuckDB reports one row per scenario. SQLite contains three employee rows, three feature definitions and zero snapshots.

@@ -20,7 +20,7 @@ In Phase 1, the smoke command validates the known-well-formed bundle as one unit
 `data/synthetic/d001.json` contains three employee profiles and resumes, five JDs and matching competency matrices, four feedback entries, six training modules and six versioned rubric templates, three baseline availability records, four workload signals, and references to five Markdown documents. `employee_malformed.json` holds the fourth record. Role, module, template and employee references are checked by fixture tests. Feature snapshots and session or personnel data use stable synthetic IDs.
 
 Source metadata records when a fact becomes effective and when it was observed, using offset-aware timestamps. A future workload signal can be known before its effective date. Use both timestamps to support future point-in-time features. Bronze preserves source representations. The Silver index stores UTC timestamps with source ID and version. Document references include sharing scope and a relative path.
-
+  
 ## Storage responsibilities
 
 | Store | Phase 1 foundation and trade-off |

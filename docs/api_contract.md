@@ -13,7 +13,7 @@ The following Phase 4 decisions implement the original AAS handoff. The context,
 | POST `/availability/events` | `event_id`, `employee_id`, `overrides: [{"week_start","hours"}]`, coded `reason`, offset-aware `occurred_at` | 200 the full updated context, including its new `feature_version`. Duplicate delivery with the same normalized body returns the saved original response, even after subsequent events. Payload conflicts and out-of-order events return 409. |
 | POST `/audit` | `request_id`, `employee_id` (nullable for operator-only global events), `stage`, `status`, offset-aware `timestamp`, optional coded `error_code` and `version` | 200 `{"status":"recorded"}`; identical replay returns the same. Incompatible reuse of the audit key returns 409. This is the shared workflow audit sink. Plan state and review persistence belong to Application Engineering. |
 
-Base URLs use `/api/v1`. Use `http://localhost:8000/api/v1` locally and `http://data-api:8000/api/v1` from the shared Compose network. From n8n Cloud, use the ngrok HTTPS address with the same prefix. See [teammate setup](../SETUP.md). OpenAPI is at `/openapi.json` and interactive documentation at `/docs`.
+Base URLs use `/api/v1`. Use `http://localhost:8000/api/v1` locally and `http://data-api:8000/api/v1` from the shared Compose network. From n8n Cloud, use the ngrok HTTPS address with the same prefix. See [teammate setup](../SETUP.md). OpenAPI is at `/openapi.json` and interactive documentation at `/docs`.  
 
 ## Prototype decisions to confirm at integration
 
