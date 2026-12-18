@@ -1,0 +1,2943 @@
+{
+  "notes": "All scenario outputs (EMP001\u2013EMP004) are captured from n8n workflow nodes (W01\u2013W06). EMP001 W02\u2013W06 form a single continuous PLAN-EMP001-47 chain (v0 draft -> v1 scheduled -> v2 rescheduled -> REV-73 approved on v1 -> W06 drift check on v2 with audit recorded). Note: EMP001 W02/W03 carry feature_version f-aaa19c8a55357356ba10884d (dataset_version d001) and W04/W06 carry f-54ec68914b43a47a6b73f674 (dataset_version d-64d2d185167ab2bdf2de0873) as returned by their respective workflow runs. EMP002 and EMP003 retain their SAMPLE-EMP002 and SAMPLE-EMP003 fixture IDs and do not include separate request_id/audit_response fields.",
+  "source_repository": "https://github.com/Vijay-bitswilp/aas-data-engineering/tree/feat/data-engineering",
+  "EMP001": {
+    "evidence_type": "captured_n8n",
+    "W01": {
+      "request_id": "req_w01_emp001_001",
+      "employee_id": "EMP001",
+      "quality_status": "accepted",
+      "issues": [],
+      "feature_version": "f-325d090be83ee5a602afc424",
+      "stage": "ingestion",
+      "status": "accepted",
+      "error_code": null,
+      "version": "f-325d090be83ee5a602afc424",
+      "audit_response": {
+        "status": "recorded"
+      },
+      "next_step": "Run W02 for this employee"
+    },
+    "W02": {
+      "plan_id": "PLAN-EMP001-47",
+      "employee_id": "EMP001",
+      "version": 0,
+      "status": "draft",
+      "plan_json": "{\"schema_version\":\"1.0\",\"plan_id\":\"PLAN-EMP001-47\",\"employee_id\":\"EMP001\",\"scenario\":\"onboarding\",\"status\":\"draft\",\"generated_at\":\"2026-12-17T18:07:37.178Z\",\"rationale\":\"Selected modules M01 (FastAPI) and M02 (Docker) to address positive skill gaps in FastAPI and Docker. M01 is also included as the prerequisite for M02.\",\"versions\":{\"feature_version\":\"f-aaa19c8a55357356ba10884d\",\"dataset_version\":\"d001\",\"role_version\":\"jd001\",\"catalogue_version\":\"cat001\"},\"context_snapshot\":{\"schema_version\":\"1.0\",\"employee_id\":\"EMP001\",\"scenario\":\"onboarding\",\"quality_status\":\"accepted\",\"as_of\":\"2027-01-04T09:00:00+05:30\",\"feature_version\":\"f-aaa19c8a55357356ba10884d\",\"dataset_version\":\"d001\",\"role_version\":\"jd001\",\"catalogue_version\":\"cat001\",\"features\":{\"current_skills\":{\"Docker\":0,\"FastAPI\":1,\"Python\":3},\"required_skills\":{\"Docker\":2,\"FastAPI\":3,\"Python\":3},\"skill_gaps\":[{\"skill\":\"Docker\",\"gap\":2},{\"skill\":\"FastAPI\",\"gap\":2}],\"fitment\":0.4444,\"feedback_severity\":2,\"unsaid_delta\":[\"container deployment\"],\"promotion_gap\":null,\"stack_delta\":[],\"urgency\":\"normal\",\"weekly_learning_hours\":6},\"capacity\":{\"timezone\":\"Asia/Kolkata\",\"start_date\":\"2027-01-04\",\"default_hours_per_week\":6,\"overrides\":[],\"deadline\":null},\"catalogue\":[{\"module_id\":\"M01\",\"title\":\"FastAPI\",\"skills\":[\"FastAPI\"],\"hours\":6,\"assessment_hours\":1,\"prerequisites\":[],\"rubric_template_id\":\"R01\",\"reviewer_role\":\"SME\"},{\"module_id\":\"M02\",\"title\":\"Docker\",\"skills\":[\"Docker\"],\"hours\":6,\"assessment_hours\":1,\"prerequisites\":[\"M01\"],\"rubric_template_id\":\"R02\",\"reviewer_role\":\"SME\"}],\"sources\":[{\"source_id\":\"JD001\",\"version\":\"jd001\"},{\"source_id\":\"CAT001\",\"version\":\"cat001\"}]},\"evidence\":[{\"source_id\":\"DOC001\",\"version\":\"doc001\",\"type\":\"week_1_expectations\"},{\"source_id\":\"DOC002\",\"version\":\"doc002\",\"type\":\"kt\"}],\"selected_modules\":[{\"module_id\":\"M01\",\"learning_objectives\":[\"Develop asynchronous REST endpoints using FastAPI.\",\"Implement and verify health check routes for service reliability.\"],\"rubric_criteria\":[{\"dimension\":\"Draft Endpoint Implementation\",\"description\":\"Evaluates draft creation of FastAPI routes and service logic.\",\"points\":50},{\"dimension\":\"Draft Service Verification\",\"description\":\"Evaluates execution and verification of service health routes.\",\"points\":50}],\"evidence_refs\":[{\"source_id\":\"DOC002\",\"version\":\"doc002\"}],\"title\":\"FastAPI\",\"skills\":[\"FastAPI\"],\"hours\":6,\"assessment_hours\":1,\"prerequisites\":[],\"rubric_template_id\":\"R01\",\"reviewer_role\":\"SME\",\"assessment_rubric\":{\"template_id\":\"R01\",\"reviewer_role\":\"SME\",\"criteria\":[{\"dimension\":\"Draft Endpoint Implementation\",\"description\":\"Evaluates draft creation of FastAPI routes and service logic.\",\"points\":50},{\"dimension\":\"Draft Service Verification\",\"description\":\"Evaluates execution and verification of service health routes.\",\"points\":50}],\"pass_mark\":70,\"origin\":\"AI-generated draft aligned to catalogue metadata; full source rubric dimensions are not exposed by Data Engineering API.\"}},{\"module_id\":\"M02\",\"learning_objectives\":[\"Build Docker images and configure container port mappings.\",\"Execute containerized health endpoints and document deployment handoffs.\"],\"rubric_criteria\":[{\"dimension\":\"Draft Container Configuration\",\"description\":\"Evaluates draft Docker container build accuracy and port settings.\",\"points\":50},{\"dimension\":\"Draft Deployment Check\",\"description\":\"Evaluates running container health checks and recording handoff outputs.\",\"points\":50}],\"evidence_refs\":[{\"source_id\":\"DOC001\",\"version\":\"doc001\"},{\"source_id\":\"DOC002\",\"version\":\"doc002\"}],\"title\":\"Docker\",\"skills\":[\"Docker\"],\"hours\":6,\"assessment_hours\":1,\"prerequisites\":[\"M01\"],\"rubric_template_id\":\"R02\",\"reviewer_role\":\"SME\",\"assessment_rubric\":{\"template_id\":\"R02\",\"reviewer_role\":\"SME\",\"criteria\":[{\"dimension\":\"Draft Container Configuration\",\"description\":\"Evaluates draft Docker container build accuracy and port settings.\",\"points\":50},{\"dimension\":\"Draft Deployment Check\",\"description\":\"Evaluates running container health checks and recording handoff outputs.\",\"points\":50}],\"pass_mark\":70,\"origin\":\"AI-generated draft aligned to catalogue metadata; full source rubric dimensions are not exposed by Data Engineering API.\"}}]}",
+      "schedule_json": "",
+      "feature_version": "f-aaa19c8a55357356ba10884d",
+      "dataset_version": "d001",
+      "role_version": "jd001",
+      "catalogue_version": "cat001",
+      "previous_version": -1,
+      "request_id": "GEN-47",
+      "created_at": "2026-12-17T18:07:37.178Z",
+      "updated_at": "2026-12-17T18:07:37.178Z",
+      "plan": {
+        "schema_version": "1.0",
+        "plan_id": "PLAN-EMP001-47",
+        "employee_id": "EMP001",
+        "scenario": "onboarding",
+        "status": "draft",
+        "generated_at": "2026-12-17T18:07:37.178Z",
+        "rationale": "Selected modules M01 (FastAPI) and M02 (Docker) to address positive skill gaps in FastAPI and Docker. M01 is also included as the prerequisite for M02.",
+        "versions": {
+          "feature_version": "f-aaa19c8a55357356ba10884d",
+          "dataset_version": "d001",
+          "role_version": "jd001",
+          "catalogue_version": "cat001"
+        },
+        "context_snapshot": {
+          "schema_version": "1.0",
+          "employee_id": "EMP001",
+          "scenario": "onboarding",
+          "quality_status": "accepted",
+          "as_of": "2027-01-04T09:00:00+05:30",
+          "feature_version": "f-aaa19c8a55357356ba10884d",
+          "dataset_version": "d001",
+          "role_version": "jd001",
+          "catalogue_version": "cat001",
+          "features": {
+            "current_skills": {
+              "Docker": 0,
+              "FastAPI": 1,
+              "Python": 3
+            },
+            "required_skills": {
+              "Docker": 2,
+              "FastAPI": 3,
+              "Python": 3
+            },
+            "skill_gaps": [
+              {
+                "skill": "Docker",
+                "gap": 2
+              },
+              {
+                "skill": "FastAPI",
+                "gap": 2
+              }
+            ],
+            "fitment": 0.4444,
+            "feedback_severity": 2,
+            "unsaid_delta": [
+              "container deployment"
+            ],
+            "promotion_gap": null,
+            "stack_delta": [],
+            "urgency": "normal",
+            "weekly_learning_hours": 6
+          },
+          "capacity": {
+            "timezone": "Asia/Kolkata",
+            "start_date": "2027-01-04",
+            "default_hours_per_week": 6,
+            "overrides": [],
+            "deadline": null
+          },
+          "catalogue": [
+            {
+              "module_id": "M01",
+              "title": "FastAPI",
+              "skills": [
+                "FastAPI"
+              ],
+              "hours": 6,
+              "assessment_hours": 1,
+              "prerequisites": [],
+              "rubric_template_id": "R01",
+              "reviewer_role": "SME"
+            },
+            {
+              "module_id": "M02",
+              "title": "Docker",
+              "skills": [
+                "Docker"
+              ],
+              "hours": 6,
+              "assessment_hours": 1,
+              "prerequisites": [
+                "M01"
+              ],
+              "rubric_template_id": "R02",
+              "reviewer_role": "SME"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "JD001",
+              "version": "jd001"
+            },
+            {
+              "source_id": "CAT001",
+              "version": "cat001"
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "source_id": "DOC001",
+            "version": "doc001",
+            "type": "week_1_expectations"
+          },
+          {
+            "source_id": "DOC002",
+            "version": "doc002",
+            "type": "kt"
+          }
+        ],
+        "selected_modules": [
+          {
+            "module_id": "M01",
+            "learning_objectives": [
+              "Develop asynchronous REST endpoints using FastAPI.",
+              "Implement and verify health check routes for service reliability."
+            ],
+            "rubric_criteria": [
+              {
+                "dimension": "Draft Endpoint Implementation",
+                "description": "Evaluates draft creation of FastAPI routes and service logic.",
+                "points": 50
+              },
+              {
+                "dimension": "Draft Service Verification",
+                "description": "Evaluates execution and verification of service health routes.",
+                "points": 50
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "DOC002",
+                "version": "doc002"
+              }
+            ],
+            "title": "FastAPI",
+            "skills": [
+              "FastAPI"
+            ],
+            "hours": 6,
+            "assessment_hours": 1,
+            "prerequisites": [],
+            "rubric_template_id": "R01",
+            "reviewer_role": "SME",
+            "assessment_rubric": {
+              "template_id": "R01",
+              "reviewer_role": "SME",
+              "criteria": [
+                {
+                  "dimension": "Draft Endpoint Implementation",
+                  "description": "Evaluates draft creation of FastAPI routes and service logic.",
+                  "points": 50
+                },
+                {
+                  "dimension": "Draft Service Verification",
+                  "description": "Evaluates execution and verification of service health routes.",
+                  "points": 50
+                }
+              ],
+              "pass_mark": 70,
+              "origin": "AI-generated draft aligned to catalogue metadata; full source rubric dimensions are not exposed by Data Engineering API."
+            }
+          },
+          {
+            "module_id": "M02",
+            "learning_objectives": [
+              "Build Docker images and configure container port mappings.",
+              "Execute containerized health endpoints and document deployment handoffs."
+            ],
+            "rubric_criteria": [
+              {
+                "dimension": "Draft Container Configuration",
+                "description": "Evaluates draft Docker container build accuracy and port settings.",
+                "points": 50
+              },
+              {
+                "dimension": "Draft Deployment Check",
+                "description": "Evaluates running container health checks and recording handoff outputs.",
+                "points": 50
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "DOC001",
+                "version": "doc001"
+              },
+              {
+                "source_id": "DOC002",
+                "version": "doc002"
+              }
+            ],
+            "title": "Docker",
+            "skills": [
+              "Docker"
+            ],
+            "hours": 6,
+            "assessment_hours": 1,
+            "prerequisites": [
+              "M01"
+            ],
+            "rubric_template_id": "R02",
+            "reviewer_role": "SME",
+            "assessment_rubric": {
+              "template_id": "R02",
+              "reviewer_role": "SME",
+              "criteria": [
+                {
+                  "dimension": "Draft Container Configuration",
+                  "description": "Evaluates draft Docker container build accuracy and port settings.",
+                  "points": 50
+                },
+                {
+                  "dimension": "Draft Deployment Check",
+                  "description": "Evaluates running container health checks and recording handoff outputs.",
+                  "points": 50
+                }
+              ],
+              "pass_mark": 70,
+              "origin": "AI-generated draft aligned to catalogue metadata; full source rubric dimensions are not exposed by Data Engineering API."
+            }
+          }
+        ]
+      }
+    },
+    "W03": {
+      "plan_id": "PLAN-EMP001-47",
+      "employee_id": "EMP001",
+      "version": 1,
+      "status": "pending_review",
+      "feature_version": "f-aaa19c8a55357356ba10884d",
+      "schedule": {
+        "timezone": "Asia/Kolkata",
+        "start_date": "2027-01-04",
+        "deadline": null,
+        "total_hours": 14,
+        "completed_module_ids": [],
+        "ordered_module_ids": [
+          "M01",
+          "M02"
+        ],
+        "tasks": [
+          {
+            "module_id": "M01",
+            "title": "FastAPI",
+            "status": "planned",
+            "prerequisites": [],
+            "learning_hours": 6,
+            "assessment_hours": 1,
+            "learning_objectives": [
+              "Develop asynchronous REST endpoints using FastAPI.",
+              "Implement and verify health check routes for service reliability."
+            ],
+            "assessment_rubric": {
+              "template_id": "R01",
+              "reviewer_role": "SME",
+              "criteria": [
+                {
+                  "dimension": "Draft Endpoint Implementation",
+                  "description": "Evaluates draft creation of FastAPI routes and service logic.",
+                  "points": 50
+                },
+                {
+                  "dimension": "Draft Service Verification",
+                  "description": "Evaluates execution and verification of service health routes.",
+                  "points": 50
+                }
+              ],
+              "pass_mark": 70,
+              "origin": "AI-generated draft aligned to catalogue metadata; full source rubric dimensions are not exposed by Data Engineering API."
+            },
+            "reviewer_role": "SME",
+            "learning_segments": [
+              {
+                "week_start": "2027-01-04",
+                "hours": 6,
+                "sequence": 1,
+                "kind": "learning"
+              }
+            ],
+            "assessment_segments": [
+              {
+                "week_start": "2027-01-11",
+                "hours": 1,
+                "sequence": 2,
+                "kind": "assessment"
+              }
+            ],
+            "start_date": "2027-01-04",
+            "end_date": "2027-01-11"
+          },
+          {
+            "module_id": "M02",
+            "title": "Docker",
+            "status": "planned",
+            "prerequisites": [
+              "M01"
+            ],
+            "learning_hours": 6,
+            "assessment_hours": 1,
+            "learning_objectives": [
+              "Build Docker images and configure container port mappings.",
+              "Execute containerized health endpoints and document deployment handoffs."
+            ],
+            "assessment_rubric": {
+              "template_id": "R02",
+              "reviewer_role": "SME",
+              "criteria": [
+                {
+                  "dimension": "Draft Container Configuration",
+                  "description": "Evaluates draft Docker container build accuracy and port settings.",
+                  "points": 50
+                },
+                {
+                  "dimension": "Draft Deployment Check",
+                  "description": "Evaluates running container health checks and recording handoff outputs.",
+                  "points": 50
+                }
+              ],
+              "pass_mark": 70,
+              "origin": "AI-generated draft aligned to catalogue metadata; full source rubric dimensions are not exposed by Data Engineering API."
+            },
+            "reviewer_role": "SME",
+            "learning_segments": [
+              {
+                "week_start": "2027-01-11",
+                "hours": 5,
+                "sequence": 3,
+                "kind": "learning"
+              },
+              {
+                "week_start": "2027-01-18",
+                "hours": 1,
+                "sequence": 4,
+                "kind": "learning"
+              }
+            ],
+            "assessment_segments": [
+              {
+                "week_start": "2027-01-18",
+                "hours": 1,
+                "sequence": 5,
+                "kind": "assessment"
+              }
+            ],
+            "start_date": "2027-01-11",
+            "end_date": "2027-01-18"
+          }
+        ],
+        "weekly": [
+          {
+            "week_start": "2027-01-04",
+            "capacity_hours": 6,
+            "allocated_hours": 6,
+            "remaining_hours": 0,
+            "items": [
+              {
+                "module_id": "M01",
+                "kind": "learning",
+                "hours": 6,
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "week_start": "2027-01-11",
+            "capacity_hours": 6,
+            "allocated_hours": 6,
+            "remaining_hours": 0,
+            "items": [
+              {
+                "module_id": "M01",
+                "kind": "assessment",
+                "hours": 1,
+                "sequence": 2
+              },
+              {
+                "module_id": "M02",
+                "kind": "learning",
+                "hours": 5,
+                "sequence": 3
+              }
+            ]
+          },
+          {
+            "week_start": "2027-01-18",
+            "capacity_hours": 6,
+            "allocated_hours": 2,
+            "remaining_hours": 4,
+            "items": [
+              {
+                "module_id": "M02",
+                "kind": "learning",
+                "hours": 1,
+                "sequence": 4
+              },
+              {
+                "module_id": "M02",
+                "kind": "assessment",
+                "hours": 1,
+                "sequence": 5
+              }
+            ]
+          },
+          {
+            "week_start": "2027-01-25",
+            "capacity_hours": 6,
+            "allocated_hours": 0,
+            "remaining_hours": 6,
+            "items": []
+          },
+          {
+            "week_start": "2027-02-01",
+            "capacity_hours": 6,
+            "allocated_hours": 0,
+            "remaining_hours": 6,
+            "items": []
+          },
+          {
+            "week_start": "2027-02-08",
+            "capacity_hours": 6,
+            "allocated_hours": 0,
+            "remaining_hours": 6,
+            "items": []
+          },
+          {
+            "week_start": "2027-02-15",
+            "capacity_hours": 6,
+            "allocated_hours": 0,
+            "remaining_hours": 6,
+            "items": []
+          },
+          {
+            "week_start": "2027-02-22",
+            "capacity_hours": 6,
+            "allocated_hours": 0,
+            "remaining_hours": 6,
+            "items": []
+          },
+          {
+            "week_start": "2027-03-01",
+            "capacity_hours": 6,
+            "allocated_hours": 0,
+            "remaining_hours": 6,
+            "items": []
+          },
+          {
+            "week_start": "2027-03-08",
+            "capacity_hours": 6,
+            "allocated_hours": 0,
+            "remaining_hours": 6,
+            "items": []
+          },
+          {
+            "week_start": "2027-03-15",
+            "capacity_hours": 6,
+            "allocated_hours": 0,
+            "remaining_hours": 6,
+            "items": []
+          },
+          {
+            "week_start": "2027-03-22",
+            "capacity_hours": 6,
+            "allocated_hours": 0,
+            "remaining_hours": 6,
+            "items": []
+          }
+        ]
+      },
+      "audit_response": {
+        "status": "recorded"
+      },
+      "next_step": "Use W04 for a real availability change or W05 for reviewer decisions."
+    },
+    "W04": {
+      "plan_id": "PLAN-EMP001-47",
+      "employee_id": "EMP001",
+      "version": 2,
+      "status": "pending_review",
+      "feature_version": "f-54ec68914b43a47a6b73f674",
+      "schedule": {
+        "timezone": "Asia/Kolkata",
+        "start_date": "2027-01-04",
+        "deadline": null,
+        "total_hours": 14,
+        "completed_module_ids": [],
+        "ordered_module_ids": [
+          "M01",
+          "M02"
+        ],
+        "tasks": [
+          {
+            "module_id": "M01",
+            "title": "FastAPI",
+            "status": "planned",
+            "prerequisites": [],
+            "learning_hours": 6,
+            "assessment_hours": 1,
+            "learning_objectives": [
+              "Develop asynchronous REST endpoints using FastAPI.",
+              "Implement and verify health check routes for service reliability."
+            ],
+            "assessment_rubric": {
+              "template_id": "R01",
+              "reviewer_role": "SME",
+              "criteria": [
+                {
+                  "dimension": "Draft Endpoint Implementation",
+                  "description": "Evaluates draft creation of FastAPI routes and service logic.",
+                  "points": 50
+                },
+                {
+                  "dimension": "Draft Service Verification",
+                  "description": "Evaluates execution and verification of service health routes.",
+                  "points": 50
+                }
+              ],
+              "pass_mark": 70,
+              "origin": "AI-generated draft aligned to catalogue metadata; full source rubric dimensions are not exposed by Data Engineering API."
+            },
+            "reviewer_role": "SME",
+            "learning_segments": [
+              {
+                "week_start": "2027-01-04",
+                "hours": 6,
+                "sequence": 1,
+                "kind": "learning"
+              }
+            ],
+            "assessment_segments": [
+              {
+                "week_start": "2027-01-11",
+                "hours": 1,
+                "sequence": 2,
+                "kind": "assessment"
+              }
+            ],
+            "start_date": "2027-01-04",
+            "end_date": "2027-01-11"
+          },
+          {
+            "module_id": "M02",
+            "title": "Docker",
+            "status": "planned",
+            "prerequisites": [
+              "M01"
+            ],
+            "learning_hours": 6,
+            "assessment_hours": 1,
+            "learning_objectives": [
+              "Build Docker images and configure container port mappings.",
+              "Execute containerized health endpoints and document deployment handoffs."
+            ],
+            "assessment_rubric": {
+              "template_id": "R02",
+              "reviewer_role": "SME",
+              "criteria": [
+                {
+                  "dimension": "Draft Container Configuration",
+                  "description": "Evaluates draft Docker container build accuracy and port settings.",
+                  "points": 50
+                },
+                {
+                  "dimension": "Draft Deployment Check",
+                  "description": "Evaluates running container health checks and recording handoff outputs.",
+                  "points": 50
+                }
+              ],
+              "pass_mark": 70,
+              "origin": "AI-generated draft aligned to catalogue metadata; full source rubric dimensions are not exposed by Data Engineering API."
+            },
+            "reviewer_role": "SME",
+            "learning_segments": [
+              {
+                "week_start": "2027-01-11",
+                "hours": 0.5,
+                "sequence": 3,
+                "kind": "learning"
+              },
+              {
+                "week_start": "2027-01-18",
+                "hours": 1.5,
+                "sequence": 4,
+                "kind": "learning"
+              },
+              {
+                "week_start": "2027-01-25",
+                "hours": 4,
+                "sequence": 5,
+                "kind": "learning"
+              }
+            ],
+            "assessment_segments": [
+              {
+                "week_start": "2027-01-25",
+                "hours": 1,
+                "sequence": 6,
+                "kind": "assessment"
+              }
+            ],
+            "start_date": "2027-01-11",
+            "end_date": "2027-01-25"
+          }
+        ],
+        "weekly": [
+          {
+            "week_start": "2027-01-04",
+            "capacity_hours": 6,
+            "allocated_hours": 6,
+            "remaining_hours": 0,
+            "items": [
+              {
+                "module_id": "M01",
+                "kind": "learning",
+                "hours": 6,
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "week_start": "2027-01-11",
+            "capacity_hours": 1.5,
+            "allocated_hours": 1.5,
+            "remaining_hours": 0,
+            "items": [
+              {
+                "module_id": "M01",
+                "kind": "assessment",
+                "hours": 1,
+                "sequence": 2
+              },
+              {
+                "module_id": "M02",
+                "kind": "learning",
+                "hours": 0.5,
+                "sequence": 3
+              }
+            ]
+          },
+          {
+            "week_start": "2027-01-18",
+            "capacity_hours": 1.5,
+            "allocated_hours": 1.5,
+            "remaining_hours": 0,
+            "items": [
+              {
+                "module_id": "M02",
+                "kind": "learning",
+                "hours": 1.5,
+                "sequence": 4
+              }
+            ]
+          },
+          {
+            "week_start": "2027-01-25",
+            "capacity_hours": 6,
+            "allocated_hours": 5,
+            "remaining_hours": 1,
+            "items": [
+              {
+                "module_id": "M02",
+                "kind": "learning",
+                "hours": 4,
+                "sequence": 5
+              },
+              {
+                "module_id": "M02",
+                "kind": "assessment",
+                "hours": 1,
+                "sequence": 6
+              }
+            ]
+          },
+          {
+            "week_start": "2027-02-01",
+            "capacity_hours": 6,
+            "allocated_hours": 0,
+            "remaining_hours": 6,
+            "items": []
+          },
+          {
+            "week_start": "2027-02-08",
+            "capacity_hours": 6,
+            "allocated_hours": 0,
+            "remaining_hours": 6,
+            "items": []
+          },
+          {
+            "week_start": "2027-02-15",
+            "capacity_hours": 6,
+            "allocated_hours": 0,
+            "remaining_hours": 6,
+            "items": []
+          },
+          {
+            "week_start": "2027-02-22",
+            "capacity_hours": 6,
+            "allocated_hours": 0,
+            "remaining_hours": 6,
+            "items": []
+          },
+          {
+            "week_start": "2027-03-01",
+            "capacity_hours": 6,
+            "allocated_hours": 0,
+            "remaining_hours": 6,
+            "items": []
+          },
+          {
+            "week_start": "2027-03-08",
+            "capacity_hours": 6,
+            "allocated_hours": 0,
+            "remaining_hours": 6,
+            "items": []
+          },
+          {
+            "week_start": "2027-03-15",
+            "capacity_hours": 6,
+            "allocated_hours": 0,
+            "remaining_hours": 6,
+            "items": []
+          },
+          {
+            "week_start": "2027-03-22",
+            "capacity_hours": 6,
+            "allocated_hours": 0,
+            "remaining_hours": 6,
+            "items": []
+          }
+        ]
+      },
+      "timeline_diff": [
+        {
+          "week_start": "2027-01-04",
+          "previous_allocated_hours": 6,
+          "new_allocated_hours": 6,
+          "delta_hours": 0,
+          "capacity_hours": 6
+        },
+        {
+          "week_start": "2027-01-11",
+          "previous_allocated_hours": 6,
+          "new_allocated_hours": 1.5,
+          "delta_hours": -4.5,
+          "capacity_hours": 1.5
+        },
+        {
+          "week_start": "2027-01-18",
+          "previous_allocated_hours": 2,
+          "new_allocated_hours": 1.5,
+          "delta_hours": -0.5,
+          "capacity_hours": 1.5
+        },
+        {
+          "week_start": "2027-01-25",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 5,
+          "delta_hours": 5,
+          "capacity_hours": 6
+        },
+        {
+          "week_start": "2027-02-01",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0,
+          "delta_hours": 0,
+          "capacity_hours": 6
+        },
+        {
+          "week_start": "2027-02-08",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0,
+          "delta_hours": 0,
+          "capacity_hours": 6
+        },
+        {
+          "week_start": "2027-02-15",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0,
+          "delta_hours": 0,
+          "capacity_hours": 6
+        },
+        {
+          "week_start": "2027-02-22",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0,
+          "delta_hours": 0,
+          "capacity_hours": 6
+        },
+        {
+          "week_start": "2027-03-01",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0,
+          "delta_hours": 0,
+          "capacity_hours": 6
+        },
+        {
+          "week_start": "2027-03-08",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0,
+          "delta_hours": 0,
+          "capacity_hours": 6
+        },
+        {
+          "week_start": "2027-03-15",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0,
+          "delta_hours": 0,
+          "capacity_hours": 6
+        },
+        {
+          "week_start": "2027-03-22",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0,
+          "delta_hours": 0,
+          "capacity_hours": 6
+        }
+      ],
+      "audit_response": {
+        "status": "recorded"
+      }
+    },
+    "W05": {
+      "review_id": "REV-73",
+      "plan_id": "PLAN-EMP001-47",
+      "employee_id": "EMP001",
+      "reviewer_id": "SME-DEMO-001",
+      "reviewer_role": "SME",
+      "decision": "approve",
+      "comments": "Reviewed the scheduled plan.",
+      "rubric_scores_json": "[]",
+      "reviewed_at": "2026-12-17T18:42:10.186Z",
+      "plan_review_status": "approved",
+      "approved_roles_json": "[\"SME\"]",
+      "required_roles_json": "[\"SME\"]",
+      "plan_version": 1,
+      "id": 1,
+      "createdAt": "2026-12-17T18:42:10.198Z",
+      "updatedAt": "2026-12-17T18:42:10.198Z"
+    },
+    "W01_replay": {
+      "request_id": "req_w01_emp001_001",
+      "employee_id": "EMP001",
+      "quality_status": "accepted",
+      "issues": [],
+      "feature_version": "f-325d090be83ee5a602afc424",
+      "stage": "ingestion",
+      "status": "accepted",
+      "error_code": null,
+      "version": "f-325d090be83ee5a602afc424",
+      "audit_response": {
+        "error": {
+          "code": "AUDIT_CONFLICT",
+          "message": "Audit key already used"
+        }
+      },
+      "next_step": "Run W02 for this employee"
+    },
+    "W06": {
+      "request_id": "w06_emp001_drift_001",
+      "employee_id": "EMP001",
+      "plan_id": "PLAN-EMP001-47",
+      "plan_version": 2,
+      "plan_status": "pending_review",
+      "drift_detected": false,
+      "differences": [],
+      "planned_versions": {
+        "feature_version": "f-54ec68914b43a47a6b73f674",
+        "dataset_version": "d-64d2d185167ab2bdf2de0873",
+        "role_version": "jd001",
+        "catalogue_version": "cat001"
+      },
+      "current_versions": {
+        "feature_version": "f-54ec68914b43a47a6b73f674",
+        "dataset_version": "d-64d2d185167ab2bdf2de0873",
+        "role_version": "jd001",
+        "catalogue_version": "cat001"
+      },
+      "audit": {
+        "request_id": "w06_emp001_drift_001",
+        "employee_id": "EMP001",
+        "stage": "workflow",
+        "status": "completed",
+        "error_code": null,
+        "timestamp": "2026-12-17T18:43:46.567Z",
+        "version": "f-54ec68914b43a47a6b73f674"
+      },
+      "audit_response": {
+        "status": "recorded"
+      },
+      "recommendation": "Plan versions match the current Data Engineering context."
+    },
+    "W02_datatable_insert": {
+      "plan_id": "PLAN-EMP001-47",
+      "employee_id": "EMP001",
+      "status": "draft",
+      "plan_json": "{\"schema_version\":\"1.0\",\"plan_id\":\"PLAN-EMP001-47\",\"employee_id\":\"EMP001\",\"scenario\":\"onboarding\",\"status\":\"draft\",\"generated_at\":\"2026-12-17T18:07:37.178Z\",\"rationale\":\"Selected modules M01 (FastAPI) and M02 (Docker) to address positive skill gaps in FastAPI and Docker. M01 is also included as the prerequisite for M02.\",\"versions\":{\"feature_version\":\"f-aaa19c8a55357356ba10884d\",\"dataset_version\":\"d001\",\"role_version\":\"jd001\",\"catalogue_version\":\"cat001\"},\"context_snapshot\":{\"schema_version\":\"1.0\",\"employee_id\":\"EMP001\",\"scenario\":\"onboarding\",\"quality_status\":\"accepted\",\"as_of\":\"2027-01-04T09:00:00+05:30\",\"feature_version\":\"f-aaa19c8a55357356ba10884d\",\"dataset_version\":\"d001\",\"role_version\":\"jd001\",\"catalogue_version\":\"cat001\",\"features\":{\"current_skills\":{\"Docker\":0,\"FastAPI\":1,\"Python\":3},\"required_skills\":{\"Docker\":2,\"FastAPI\":3,\"Python\":3},\"skill_gaps\":[{\"skill\":\"Docker\",\"gap\":2},{\"skill\":\"FastAPI\",\"gap\":2}],\"fitment\":0.4444,\"feedback_severity\":2,\"unsaid_delta\":[\"container deployment\"],\"promotion_gap\":null,\"stack_delta\":[],\"urgency\":\"normal\",\"weekly_learning_hours\":6},\"capacity\":{\"timezone\":\"Asia/Kolkata\",\"start_date\":\"2027-01-04\",\"default_hours_per_week\":6,\"overrides\":[],\"deadline\":null},\"catalogue\":[{\"module_id\":\"M01\",\"title\":\"FastAPI\",\"skills\":[\"FastAPI\"],\"hours\":6,\"assessment_hours\":1,\"prerequisites\":[],\"rubric_template_id\":\"R01\",\"reviewer_role\":\"SME\"},{\"module_id\":\"M02\",\"title\":\"Docker\",\"skills\":[\"Docker\"],\"hours\":6,\"assessment_hours\":1,\"prerequisites\":[\"M01\"],\"rubric_template_id\":\"R02\",\"reviewer_role\":\"SME\"}],\"sources\":[{\"source_id\":\"JD001\",\"version\":\"jd001\"},{\"source_id\":\"CAT001\",\"version\":\"cat001\"}]},\"evidence\":[{\"source_id\":\"DOC001\",\"version\":\"doc001\",\"type\":\"week_1_expectations\"},{\"source_id\":\"DOC002\",\"version\":\"doc002\",\"type\":\"kt\"}],\"selected_modules\":[{\"module_id\":\"M01\",\"learning_objectives\":[\"Develop asynchronous REST endpoints using FastAPI.\",\"Implement and verify health check routes for service reliability.\"],\"rubric_criteria\":[{\"dimension\":\"Draft Endpoint Implementation\",\"description\":\"Evaluates draft creation of FastAPI routes and service logic.\",\"points\":50},{\"dimension\":\"Draft Service Verification\",\"description\":\"Evaluates execution and verification of service health routes.\",\"points\":50}],\"evidence_refs\":[{\"source_id\":\"DOC002\",\"version\":\"doc002\"}],\"title\":\"FastAPI\",\"skills\":[\"FastAPI\"],\"hours\":6,\"assessment_hours\":1,\"prerequisites\":[],\"rubric_template_id\":\"R01\",\"reviewer_role\":\"SME\",\"assessment_rubric\":{\"template_id\":\"R01\",\"reviewer_role\":\"SME\",\"criteria\":[{\"dimension\":\"Draft Endpoint Implementation\",\"description\":\"Evaluates draft creation of FastAPI routes and service logic.\",\"points\":50},{\"dimension\":\"Draft Service Verification\",\"description\":\"Evaluates execution and verification of service health routes.\",\"points\":50}],\"pass_mark\":70,\"origin\":\"AI-generated draft aligned to catalogue metadata; full source rubric dimensions are not exposed by Data Engineering API.\"}},{\"module_id\":\"M02\",\"learning_objectives\":[\"Build Docker images and configure container port mappings.\",\"Execute containerized health endpoints and document deployment handoffs.\"],\"rubric_criteria\":[{\"dimension\":\"Draft Container Configuration\",\"description\":\"Evaluates draft Docker container build accuracy and port settings.\",\"points\":50},{\"dimension\":\"Draft Deployment Check\",\"description\":\"Evaluates running container health checks and recording handoff outputs.\",\"points\":50}],\"evidence_refs\":[{\"source_id\":\"DOC001\",\"version\":\"doc001\"},{\"source_id\":\"DOC002\",\"version\":\"doc002\"}],\"title\":\"Docker\",\"skills\":[\"Docker\"],\"hours\":6,\"assessment_hours\":1,\"prerequisites\":[\"M01\"],\"rubric_template_id\":\"R02\",\"reviewer_role\":\"SME\",\"assessment_rubric\":{\"template_id\":\"R02\",\"reviewer_role\":\"SME\",\"criteria\":[{\"dimension\":\"Draft Container Configuration\",\"description\":\"Evaluates draft Docker container build accuracy and port settings.\",\"points\":50},{\"dimension\":\"Draft Deployment Check\",\"description\":\"Evaluates running container health checks and recording handoff outputs.\",\"points\":50}],\"pass_mark\":70,\"origin\":\"AI-generated draft aligned to catalogue metadata; full source rubric dimensions are not exposed by Data Engineering API.\"}}]}",
+      "schedule_json": "",
+      "feature_version": "f-aaa19c8a55357356ba10884d",
+      "dataset_version": "d001",
+      "role_version": "jd001",
+      "catalogue_version": "cat001",
+      "request_id": "GEN-47",
+      "created_at": "2026-12-17T18:07:37.178Z",
+      "updated_at": "2026-12-17T18:07:37.178Z",
+      "version": 0,
+      "previous_version": -1,
+      "id": 1,
+      "createdAt": "2026-12-17T18:07:37.220Z",
+      "updatedAt": "2026-12-17T18:07:37.220Z"
+    }
+  },
+  "EMP002": {
+    "evidence_type": "captured_n8n",
+    "W02": {
+      "plan_id": "SAMPLE-EMP002",
+      "employee_id": "EMP002",
+      "version": 0,
+      "status": "draft",
+      "feature_version": "f-147b1a56f53eafe1e5e7a352",
+      "dataset_version": "d-d539c4f22d8db663c5faa29b",
+      "role_version": "jd003",
+      "catalogue_version": "cat001",
+      "plan": {
+        "schema_version": "1.0",
+        "plan_id": "SAMPLE-EMP002",
+        "employee_id": "EMP002",
+        "scenario": "promotion",
+        "status": "draft",
+        "rationale": "Close SQL and dimensional modelling gaps before technical mentoring; project delivery evidence recommends ownership of a dimensional design and a practice review.",
+        "versions": {
+          "feature_version": "f-147b1a56f53eafe1e5e7a352",
+          "dataset_version": "d-d539c4f22d8db663c5faa29b",
+          "role_version": "jd003",
+          "catalogue_version": "cat001"
+        },
+        "context_snapshot": {
+          "schema_version": "1.0",
+          "employee_id": "EMP002",
+          "scenario": "promotion",
+          "quality_status": "accepted",
+          "as_of": "2027-01-04T09:00:00+05:30",
+          "feature_version": "f-147b1a56f53eafe1e5e7a352",
+          "dataset_version": "d-d539c4f22d8db663c5faa29b",
+          "role_version": "jd003",
+          "catalogue_version": "cat001",
+          "features": {
+            "current_skills": {
+              "Data Modelling": 1,
+              "Mentoring": 1,
+              "Python": 3,
+              "SQL": 2
+            },
+            "required_skills": {
+              "Data Modelling": 3,
+              "Mentoring": 2,
+              "Python": 3,
+              "SQL": 3
+            },
+            "skill_gaps": [
+              {
+                "skill": "Data Modelling",
+                "gap": 2
+              },
+              {
+                "skill": "Mentoring",
+                "gap": 1
+              },
+              {
+                "skill": "SQL",
+                "gap": 1
+              }
+            ],
+            "fitment": 0.625,
+            "feedback_severity": 2,
+            "unsaid_delta": [],
+            "promotion_gap": {
+              "Data Modelling": 2,
+              "Mentoring": 1
+            },
+            "stack_delta": [],
+            "urgency": "normal",
+            "weekly_learning_hours": 4
+          },
+          "capacity": {
+            "timezone": "Asia/Kolkata",
+            "start_date": "2027-01-04",
+            "default_hours_per_week": 4,
+            "overrides": [],
+            "deadline": null
+          },
+          "catalogue": [
+            {
+              "module_id": "M03",
+              "title": "SQL and Dimensional Modelling",
+              "skills": [
+                "SQL",
+                "Data Modelling"
+              ],
+              "hours": 5,
+              "assessment_hours": 1,
+              "prerequisites": [],
+              "rubric_template_id": "R03",
+              "reviewer_role": "SME"
+            },
+            {
+              "module_id": "M04",
+              "title": "Technical Mentoring",
+              "skills": [
+                "Mentoring"
+              ],
+              "hours": 3,
+              "assessment_hours": 1,
+              "prerequisites": [
+                "M03"
+              ],
+              "rubric_template_id": "R04",
+              "reviewer_role": "manager"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "JD003",
+              "version": "jd003"
+            },
+            {
+              "source_id": "CAT001",
+              "version": "cat001"
+            },
+            {
+              "source_id": "DOC005",
+              "version": "doc005"
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "source_id": "DOC005",
+            "version": "doc005",
+            "type": "project_delivery"
+          },
+          {
+            "source_id": "DOC002",
+            "version": "doc002",
+            "type": "kt"
+          }
+        ],
+        "selected_modules": [
+          {
+            "module_id": "M03",
+            "title": "SQL and Dimensional Modelling",
+            "skills": [
+              "SQL",
+              "Data Modelling"
+            ],
+            "hours": 5,
+            "assessment_hours": 1,
+            "prerequisites": [],
+            "rubric_template_id": "R03",
+            "reviewer_role": "SME",
+            "learning_objectives": [
+              "Design the dimension and fact model for a synthetic returns feed.",
+              "Write SQL validation queries for grain, duplicate IDs and missing IDs."
+            ],
+            "assessment_task": "Produce a dimensional schema and demonstrate validation SQL on the fictional returns dataset.",
+            "rubric_criteria": [
+              {
+                "dimension": "Dimensional design",
+                "description": "Correct grain, keys and fact/dimension relationships.",
+                "points": 50
+              },
+              {
+                "dimension": "SQL checks",
+                "description": "Queries correctly detect missing and duplicate IDs and explain outputs.",
+                "points": 50
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "DOC005",
+                "version": "doc005"
+              }
+            ],
+            "assessment_rubric": {
+              "template_id": "R03",
+              "reviewer_role": "SME",
+              "criteria": [
+                {
+                  "dimension": "Dimensional design",
+                  "description": "Correct grain, keys and fact/dimension relationships.",
+                  "points": 50
+                },
+                {
+                  "dimension": "SQL checks",
+                  "description": "Queries correctly detect missing and duplicate IDs and explain outputs.",
+                  "points": 50
+                }
+              ],
+              "pass_mark": 70,
+              "origin": "Example draft criteria aligned to catalogue metadata; full source rubric dimensions are not exposed by the API."
+            }
+          },
+          {
+            "module_id": "M04",
+            "title": "Technical Mentoring",
+            "skills": [
+              "Mentoring"
+            ],
+            "hours": 3,
+            "assessment_hours": 1,
+            "prerequisites": [
+              "M03"
+            ],
+            "rubric_template_id": "R04",
+            "reviewer_role": "manager",
+            "learning_objectives": [
+              "Explain a dimensional design to a peer.",
+              "Conduct a structured practice review and give actionable feedback."
+            ],
+            "assessment_task": "Lead a short peer design review using the M03 model and submit feedback/action notes.",
+            "rubric_criteria": [
+              {
+                "dimension": "Technical explanation",
+                "description": "Explains design decisions and responds to peer questions accurately.",
+                "points": 50
+              },
+              {
+                "dimension": "Mentoring and feedback",
+                "description": "Provides actionable, constructive feedback and a follow-up plan.",
+                "points": 50
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "DOC005",
+                "version": "doc005"
+              }
+            ],
+            "assessment_rubric": {
+              "template_id": "R04",
+              "reviewer_role": "manager",
+              "criteria": [
+                {
+                  "dimension": "Technical explanation",
+                  "description": "Explains design decisions and responds to peer questions accurately.",
+                  "points": 50
+                },
+                {
+                  "dimension": "Mentoring and feedback",
+                  "description": "Provides actionable, constructive feedback and a follow-up plan.",
+                  "points": 50
+                }
+              ],
+              "pass_mark": 70,
+              "origin": "Example draft criteria aligned to catalogue metadata; full source rubric dimensions are not exposed by the API."
+            }
+          }
+        ]
+      }
+    },
+    "W03": {
+      "plan_id": "SAMPLE-EMP002",
+      "employee_id": "EMP002",
+      "version": 1,
+      "status": "pending_review",
+      "feature_version": "f-147b1a56f53eafe1e5e7a352",
+      "schedule": {
+        "timezone": "Asia/Kolkata",
+        "start_date": "2027-01-04",
+        "deadline": null,
+        "total_hours": 10,
+        "completed_module_ids": [],
+        "ordered_module_ids": [
+          "M03",
+          "M04"
+        ],
+        "tasks": [
+          {
+            "module_id": "M03",
+            "title": "SQL and Dimensional Modelling",
+            "status": "planned",
+            "prerequisites": [],
+            "learning_hours": 5,
+            "assessment_hours": 1,
+            "learning_objectives": [
+              "Design the dimension and fact model for a synthetic returns feed.",
+              "Write SQL validation queries for grain, duplicate IDs and missing IDs."
+            ],
+            "assessment_rubric": {
+              "template_id": "R03",
+              "reviewer_role": "SME",
+              "criteria": [
+                {
+                  "dimension": "Dimensional design",
+                  "description": "Correct grain, keys and fact/dimension relationships.",
+                  "points": 50
+                },
+                {
+                  "dimension": "SQL checks",
+                  "description": "Queries correctly detect missing and duplicate IDs and explain outputs.",
+                  "points": 50
+                }
+              ],
+              "pass_mark": 70,
+              "origin": "Example draft criteria aligned to catalogue metadata; full source rubric dimensions are not exposed by the API."
+            },
+            "reviewer_role": "SME",
+            "learning_segments": [
+              {
+                "week_start": "2027-01-04",
+                "hours": 4,
+                "sequence": 1,
+                "kind": "learning"
+              },
+              {
+                "week_start": "2027-01-11",
+                "hours": 1,
+                "sequence": 2,
+                "kind": "learning"
+              }
+            ],
+            "assessment_segments": [
+              {
+                "week_start": "2027-01-11",
+                "hours": 1,
+                "sequence": 3,
+                "kind": "assessment"
+              }
+            ],
+            "start_date": "2027-01-04",
+            "end_date": "2027-01-11"
+          },
+          {
+            "module_id": "M04",
+            "title": "Technical Mentoring",
+            "status": "planned",
+            "prerequisites": [
+              "M03"
+            ],
+            "learning_hours": 3,
+            "assessment_hours": 1,
+            "learning_objectives": [
+              "Explain a dimensional design to a peer.",
+              "Conduct a structured practice review and give actionable feedback."
+            ],
+            "assessment_rubric": {
+              "template_id": "R04",
+              "reviewer_role": "manager",
+              "criteria": [
+                {
+                  "dimension": "Technical explanation",
+                  "description": "Explains design decisions and responds to peer questions accurately.",
+                  "points": 50
+                },
+                {
+                  "dimension": "Mentoring and feedback",
+                  "description": "Provides actionable, constructive feedback and a follow-up plan.",
+                  "points": 50
+                }
+              ],
+              "pass_mark": 70,
+              "origin": "Example draft criteria aligned to catalogue metadata; full source rubric dimensions are not exposed by the API."
+            },
+            "reviewer_role": "manager",
+            "learning_segments": [
+              {
+                "week_start": "2027-01-11",
+                "hours": 2,
+                "sequence": 4,
+                "kind": "learning"
+              },
+              {
+                "week_start": "2027-01-18",
+                "hours": 1,
+                "sequence": 5,
+                "kind": "learning"
+              }
+            ],
+            "assessment_segments": [
+              {
+                "week_start": "2027-01-18",
+                "hours": 1,
+                "sequence": 6,
+                "kind": "assessment"
+              }
+            ],
+            "start_date": "2027-01-11",
+            "end_date": "2027-01-18"
+          }
+        ],
+        "weekly": [
+          {
+            "week_start": "2027-01-04",
+            "capacity_hours": 4,
+            "allocated_hours": 4,
+            "remaining_hours": 0,
+            "items": [
+              {
+                "module_id": "M03",
+                "kind": "learning",
+                "hours": 4,
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "week_start": "2027-01-11",
+            "capacity_hours": 4,
+            "allocated_hours": 4,
+            "remaining_hours": 0,
+            "items": [
+              {
+                "module_id": "M03",
+                "kind": "learning",
+                "hours": 1,
+                "sequence": 2
+              },
+              {
+                "module_id": "M03",
+                "kind": "assessment",
+                "hours": 1,
+                "sequence": 3
+              },
+              {
+                "module_id": "M04",
+                "kind": "learning",
+                "hours": 2,
+                "sequence": 4
+              }
+            ]
+          },
+          {
+            "week_start": "2027-01-18",
+            "capacity_hours": 4,
+            "allocated_hours": 2,
+            "remaining_hours": 2,
+            "items": [
+              {
+                "module_id": "M04",
+                "kind": "learning",
+                "hours": 1,
+                "sequence": 5
+              },
+              {
+                "module_id": "M04",
+                "kind": "assessment",
+                "hours": 1,
+                "sequence": 6
+              }
+            ]
+          },
+          {
+            "week_start": "2027-01-25",
+            "capacity_hours": 4,
+            "allocated_hours": 0,
+            "remaining_hours": 4,
+            "items": []
+          },
+          {
+            "week_start": "2027-02-01",
+            "capacity_hours": 4,
+            "allocated_hours": 0,
+            "remaining_hours": 4,
+            "items": []
+          },
+          {
+            "week_start": "2027-02-08",
+            "capacity_hours": 4,
+            "allocated_hours": 0,
+            "remaining_hours": 4,
+            "items": []
+          },
+          {
+            "week_start": "2027-02-15",
+            "capacity_hours": 4,
+            "allocated_hours": 0,
+            "remaining_hours": 4,
+            "items": []
+          },
+          {
+            "week_start": "2027-02-22",
+            "capacity_hours": 4,
+            "allocated_hours": 0,
+            "remaining_hours": 4,
+            "items": []
+          },
+          {
+            "week_start": "2027-03-01",
+            "capacity_hours": 4,
+            "allocated_hours": 0,
+            "remaining_hours": 4,
+            "items": []
+          },
+          {
+            "week_start": "2027-03-08",
+            "capacity_hours": 4,
+            "allocated_hours": 0,
+            "remaining_hours": 4,
+            "items": []
+          },
+          {
+            "week_start": "2027-03-15",
+            "capacity_hours": 4,
+            "allocated_hours": 0,
+            "remaining_hours": 4,
+            "items": []
+          },
+          {
+            "week_start": "2027-03-22",
+            "capacity_hours": 4,
+            "allocated_hours": 0,
+            "remaining_hours": 4,
+            "items": []
+          }
+        ]
+      }
+    },
+    "W04_inputs": {
+      "plan_id": "SAMPLE-EMP002",
+      "event_id": "DEMO-EVENT-EMP002",
+      "employee_id": "EMP002",
+      "reason": "release_crunch",
+      "occurred_at": "2027-01-08T10:00:00+05:30",
+      "overrides": [
+        {
+          "week_start": "2027-01-11",
+          "hours": 0
+        }
+      ],
+      "completed_module_ids": []
+    },
+    "W04_context": {
+      "schema_version": "1.0",
+      "employee_id": "EMP002",
+      "scenario": "promotion",
+      "quality_status": "accepted",
+      "as_of": "2027-01-08T10:00:00+05:30",
+      "feature_version": "f-cf27198ff7ea07f304d66dfe",
+      "dataset_version": "d-d539c4f22d8db663c5faa29b",
+      "role_version": "jd003",
+      "catalogue_version": "cat001",
+      "features": {
+        "current_skills": {
+          "Data Modelling": 1,
+          "Mentoring": 1,
+          "Python": 3,
+          "SQL": 2
+        },
+        "required_skills": {
+          "Data Modelling": 3,
+          "Mentoring": 2,
+          "Python": 3,
+          "SQL": 3
+        },
+        "skill_gaps": [
+          {
+            "skill": "Data Modelling",
+            "gap": 2
+          },
+          {
+            "skill": "Mentoring",
+            "gap": 1
+          },
+          {
+            "skill": "SQL",
+            "gap": 1
+          }
+        ],
+        "fitment": 0.625,
+        "feedback_severity": 2,
+        "unsaid_delta": [],
+        "promotion_gap": {
+          "Data Modelling": 2,
+          "Mentoring": 1
+        },
+        "stack_delta": [],
+        "urgency": "normal",
+        "weekly_learning_hours": 4
+      },
+      "capacity": {
+        "timezone": "Asia/Kolkata",
+        "start_date": "2027-01-04",
+        "default_hours_per_week": 4,
+        "overrides": [
+          {
+            "week_start": "2027-01-11",
+            "hours": 0
+          }
+        ],
+        "deadline": null
+      },
+      "catalogue": [
+        {
+          "module_id": "M03",
+          "title": "SQL and Dimensional Modelling",
+          "skills": [
+            "SQL",
+            "Data Modelling"
+          ],
+          "hours": 5,
+          "assessment_hours": 1,
+          "prerequisites": [],
+          "rubric_template_id": "R03",
+          "reviewer_role": "SME"
+        },
+        {
+          "module_id": "M04",
+          "title": "Technical Mentoring",
+          "skills": [
+            "Mentoring"
+          ],
+          "hours": 3,
+          "assessment_hours": 1,
+          "prerequisites": [
+            "M03"
+          ],
+          "rubric_template_id": "R04",
+          "reviewer_role": "manager"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "JD003",
+          "version": "jd003"
+        },
+        {
+          "source_id": "CAT001",
+          "version": "cat001"
+        },
+        {
+          "source_id": "DOC005",
+          "version": "doc005"
+        },
+        {
+          "source_id": "WL002",
+          "version": "wl001"
+        },
+        {
+          "source_id": "DEMO-EVENT-EMP002",
+          "version": "ev-4c21f94ad96cf7fb719bf5c5"
+        }
+      ]
+    },
+    "W04": {
+      "plan_id": "SAMPLE-EMP002",
+      "employee_id": "EMP002",
+      "version": 2,
+      "status": "pending_review",
+      "feature_version": "f-cf27198ff7ea07f304d66dfe",
+      "schedule": {
+        "timezone": "Asia/Kolkata",
+        "start_date": "2027-01-04",
+        "deadline": null,
+        "total_hours": 10,
+        "completed_module_ids": [],
+        "ordered_module_ids": [
+          "M03",
+          "M04"
+        ],
+        "tasks": [
+          {
+            "module_id": "M03",
+            "title": "SQL and Dimensional Modelling",
+            "status": "planned",
+            "prerequisites": [],
+            "learning_hours": 5,
+            "assessment_hours": 1,
+            "learning_objectives": [
+              "Design the dimension and fact model for a synthetic returns feed.",
+              "Write SQL validation queries for grain, duplicate IDs and missing IDs."
+            ],
+            "assessment_rubric": {
+              "template_id": "R03",
+              "reviewer_role": "SME",
+              "criteria": [
+                {
+                  "dimension": "Dimensional design",
+                  "description": "Correct grain, keys and fact/dimension relationships.",
+                  "points": 50
+                },
+                {
+                  "dimension": "SQL checks",
+                  "description": "Queries correctly detect missing and duplicate IDs and explain outputs.",
+                  "points": 50
+                }
+              ],
+              "pass_mark": 70,
+              "origin": "Example draft criteria aligned to catalogue metadata; full source rubric dimensions are not exposed by the API."
+            },
+            "reviewer_role": "SME",
+            "learning_segments": [
+              {
+                "week_start": "2027-01-04",
+                "hours": 4,
+                "sequence": 1,
+                "kind": "learning"
+              },
+              {
+                "week_start": "2027-01-18",
+                "hours": 1,
+                "sequence": 2,
+                "kind": "learning"
+              }
+            ],
+            "assessment_segments": [
+              {
+                "week_start": "2027-01-18",
+                "hours": 1,
+                "sequence": 3,
+                "kind": "assessment"
+              }
+            ],
+            "start_date": "2027-01-04",
+            "end_date": "2027-01-18"
+          },
+          {
+            "module_id": "M04",
+            "title": "Technical Mentoring",
+            "status": "planned",
+            "prerequisites": [
+              "M03"
+            ],
+            "learning_hours": 3,
+            "assessment_hours": 1,
+            "learning_objectives": [
+              "Explain a dimensional design to a peer.",
+              "Conduct a structured practice review and give actionable feedback."
+            ],
+            "assessment_rubric": {
+              "template_id": "R04",
+              "reviewer_role": "manager",
+              "criteria": [
+                {
+                  "dimension": "Technical explanation",
+                  "description": "Explains design decisions and responds to peer questions accurately.",
+                  "points": 50
+                },
+                {
+                  "dimension": "Mentoring and feedback",
+                  "description": "Provides actionable, constructive feedback and a follow-up plan.",
+                  "points": 50
+                }
+              ],
+              "pass_mark": 70,
+              "origin": "Example draft criteria aligned to catalogue metadata; full source rubric dimensions are not exposed by the API."
+            },
+            "reviewer_role": "manager",
+            "learning_segments": [
+              {
+                "week_start": "2027-01-18",
+                "hours": 2,
+                "sequence": 4,
+                "kind": "learning"
+              },
+              {
+                "week_start": "2027-01-25",
+                "hours": 1,
+                "sequence": 5,
+                "kind": "learning"
+              }
+            ],
+            "assessment_segments": [
+              {
+                "week_start": "2027-01-25",
+                "hours": 1,
+                "sequence": 6,
+                "kind": "assessment"
+              }
+            ],
+            "start_date": "2027-01-18",
+            "end_date": "2027-01-25"
+          }
+        ],
+        "weekly": [
+          {
+            "week_start": "2027-01-04",
+            "capacity_hours": 4,
+            "allocated_hours": 4,
+            "remaining_hours": 0,
+            "items": [
+              {
+                "module_id": "M03",
+                "kind": "learning",
+                "hours": 4,
+                "sequence": 1
+              }
+            ]
+          },
+          {
+            "week_start": "2027-01-11",
+            "capacity_hours": 0,
+            "allocated_hours": 0,
+            "remaining_hours": 0,
+            "items": []
+          },
+          {
+            "week_start": "2027-01-18",
+            "capacity_hours": 4,
+            "allocated_hours": 4,
+            "remaining_hours": 0,
+            "items": [
+              {
+                "module_id": "M03",
+                "kind": "learning",
+                "hours": 1,
+                "sequence": 2
+              },
+              {
+                "module_id": "M03",
+                "kind": "assessment",
+                "hours": 1,
+                "sequence": 3
+              },
+              {
+                "module_id": "M04",
+                "kind": "learning",
+                "hours": 2,
+                "sequence": 4
+              }
+            ]
+          },
+          {
+            "week_start": "2027-01-25",
+            "capacity_hours": 4,
+            "allocated_hours": 2,
+            "remaining_hours": 2,
+            "items": [
+              {
+                "module_id": "M04",
+                "kind": "learning",
+                "hours": 1,
+                "sequence": 5
+              },
+              {
+                "module_id": "M04",
+                "kind": "assessment",
+                "hours": 1,
+                "sequence": 6
+              }
+            ]
+          },
+          {
+            "week_start": "2027-02-01",
+            "capacity_hours": 4,
+            "allocated_hours": 0,
+            "remaining_hours": 4,
+            "items": []
+          },
+          {
+            "week_start": "2027-02-08",
+            "capacity_hours": 4,
+            "allocated_hours": 0,
+            "remaining_hours": 4,
+            "items": []
+          },
+          {
+            "week_start": "2027-02-15",
+            "capacity_hours": 4,
+            "allocated_hours": 0,
+            "remaining_hours": 4,
+            "items": []
+          },
+          {
+            "week_start": "2027-02-22",
+            "capacity_hours": 4,
+            "allocated_hours": 0,
+            "remaining_hours": 4,
+            "items": []
+          },
+          {
+            "week_start": "2027-03-01",
+            "capacity_hours": 4,
+            "allocated_hours": 0,
+            "remaining_hours": 4,
+            "items": []
+          },
+          {
+            "week_start": "2027-03-08",
+            "capacity_hours": 4,
+            "allocated_hours": 0,
+            "remaining_hours": 4,
+            "items": []
+          },
+          {
+            "week_start": "2027-03-15",
+            "capacity_hours": 4,
+            "allocated_hours": 0,
+            "remaining_hours": 4,
+            "items": []
+          },
+          {
+            "week_start": "2027-03-22",
+            "capacity_hours": 4,
+            "allocated_hours": 0,
+            "remaining_hours": 4,
+            "items": []
+          }
+        ]
+      },
+      "timeline_diff": [
+        {
+          "week_start": "2027-01-04",
+          "previous_allocated_hours": 4,
+          "new_allocated_hours": 4,
+          "delta_hours": 0,
+          "capacity_hours": 4
+        },
+        {
+          "week_start": "2027-01-11",
+          "previous_allocated_hours": 4,
+          "new_allocated_hours": 0,
+          "delta_hours": -4,
+          "capacity_hours": 0
+        },
+        {
+          "week_start": "2027-01-18",
+          "previous_allocated_hours": 2,
+          "new_allocated_hours": 4,
+          "delta_hours": 2,
+          "capacity_hours": 4
+        },
+        {
+          "week_start": "2027-01-25",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 2,
+          "delta_hours": 2,
+          "capacity_hours": 4
+        },
+        {
+          "week_start": "2027-02-01",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0,
+          "delta_hours": 0,
+          "capacity_hours": 4
+        },
+        {
+          "week_start": "2027-02-08",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0,
+          "delta_hours": 0,
+          "capacity_hours": 4
+        },
+        {
+          "week_start": "2027-02-15",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0,
+          "delta_hours": 0,
+          "capacity_hours": 4
+        },
+        {
+          "week_start": "2027-02-22",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0,
+          "delta_hours": 0,
+          "capacity_hours": 4
+        },
+        {
+          "week_start": "2027-03-01",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0,
+          "delta_hours": 0,
+          "capacity_hours": 4
+        },
+        {
+          "week_start": "2027-03-08",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0,
+          "delta_hours": 0,
+          "capacity_hours": 4
+        },
+        {
+          "week_start": "2027-03-15",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0,
+          "delta_hours": 0,
+          "capacity_hours": 4
+        },
+        {
+          "week_start": "2027-03-22",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0,
+          "delta_hours": 0,
+          "capacity_hours": 4
+        }
+      ]
+    },
+    "required_review_roles": [
+      "SME",
+      "manager"
+    ],
+    "verification": {
+      "capacity_constraints": "pass",
+      "prerequisite_sequence": "pass",
+      "learning_and_assessment_totals": "pass",
+      "rubric_sums": "pass",
+      "fitment_unchanged": "pass",
+      "deadline": "not_applicable"
+    }
+  },
+  "EMP003": {
+    "evidence_type": "captured_n8n",
+    "W02": {
+      "plan_id": "SAMPLE-EMP003",
+      "employee_id": "EMP003",
+      "version": 0,
+      "status": "draft",
+      "feature_version": "f-f23d580d8955bc4a88243f06",
+      "dataset_version": "d-d539c4f22d8db663c5faa29b",
+      "role_version": "jd005",
+      "catalogue_version": "cat001",
+      "plan": {
+        "schema_version": "1.0",
+        "plan_id": "SAMPLE-EMP003",
+        "employee_id": "EMP003",
+        "scenario": "stack_shift",
+        "status": "draft",
+        "rationale": "Prepare for the temporary observability assignment with Kubernetes first, then OpenTelemetry Collector. Evidence requires trace correlation across two sandbox services by 22 January.",
+        "versions": {
+          "feature_version": "f-f23d580d8955bc4a88243f06",
+          "dataset_version": "d-d539c4f22d8db663c5faa29b",
+          "role_version": "jd005",
+          "catalogue_version": "cat001"
+        },
+        "context_snapshot": {
+          "schema_version": "1.0",
+          "employee_id": "EMP003",
+          "scenario": "stack_shift",
+          "quality_status": "accepted",
+          "as_of": "2027-01-04T09:00:00+05:30",
+          "feature_version": "f-f23d580d8955bc4a88243f06",
+          "dataset_version": "d-d539c4f22d8db663c5faa29b",
+          "role_version": "jd005",
+          "catalogue_version": "cat001",
+          "features": {
+            "current_skills": {
+              "Docker": 2,
+              "Kubernetes": 0,
+              "OpenTelemetry": 1
+            },
+            "required_skills": {
+              "Docker": 2,
+              "Kubernetes": 2,
+              "OpenTelemetry": 3
+            },
+            "skill_gaps": [
+              {
+                "skill": "Kubernetes",
+                "gap": 2
+              },
+              {
+                "skill": "OpenTelemetry",
+                "gap": 2
+              }
+            ],
+            "fitment": 0.4444,
+            "feedback_severity": 2,
+            "unsaid_delta": [],
+            "promotion_gap": null,
+            "stack_delta": [
+              "Kubernetes",
+              "OpenTelemetry"
+            ],
+            "urgency": "high",
+            "weekly_learning_hours": 7
+          },
+          "capacity": {
+            "timezone": "Asia/Kolkata",
+            "start_date": "2027-01-04",
+            "default_hours_per_week": 7,
+            "overrides": [
+              {
+                "week_start": "2027-01-18",
+                "hours": 3
+              }
+            ],
+            "deadline": "2027-01-22"
+          },
+          "catalogue": [
+            {
+              "module_id": "M05",
+              "title": "Kubernetes Sandbox",
+              "skills": [
+                "Kubernetes"
+              ],
+              "hours": 4,
+              "assessment_hours": 1,
+              "prerequisites": [],
+              "rubric_template_id": "R05",
+              "reviewer_role": "SME"
+            },
+            {
+              "module_id": "M06",
+              "title": "OpenTelemetry Collector",
+              "skills": [
+                "OpenTelemetry"
+              ],
+              "hours": 4,
+              "assessment_hours": 1,
+              "prerequisites": [
+                "M05"
+              ],
+              "rubric_template_id": "R06",
+              "reviewer_role": "SME"
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "JD005",
+              "version": "jd005"
+            },
+            {
+              "source_id": "CAT001",
+              "version": "cat001"
+            },
+            {
+              "source_id": "DOC004",
+              "version": "doc004"
+            },
+            {
+              "source_id": "WL004",
+              "version": "wl001"
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "source_id": "DOC004",
+            "version": "doc004",
+            "type": "poc_brief"
+          },
+          {
+            "source_id": "DOC003",
+            "version": "doc003",
+            "type": "meeting_notes"
+          }
+        ],
+        "selected_modules": [
+          {
+            "module_id": "M05",
+            "title": "Kubernetes Sandbox",
+            "skills": [
+              "Kubernetes"
+            ],
+            "hours": 4,
+            "assessment_hours": 1,
+            "prerequisites": [],
+            "rubric_template_id": "R05",
+            "reviewer_role": "SME",
+            "learning_objectives": [
+              "Deploy two test services in a Kubernetes sandbox namespace.",
+              "Document service deployment and verify connectivity."
+            ],
+            "assessment_task": "Deploy two sandbox services and show that both are reachable.",
+            "rubric_criteria": [
+              {
+                "dimension": "Kubernetes configuration",
+                "description": "Deployments and service configuration are reproducible.",
+                "points": 50
+              },
+              {
+                "dimension": "Sandbox verification",
+                "description": "Demonstrates service health and records evidence of connectivity.",
+                "points": 50
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "DOC003",
+                "version": "doc003"
+              },
+              {
+                "source_id": "DOC004",
+                "version": "doc004"
+              }
+            ],
+            "assessment_rubric": {
+              "template_id": "R05",
+              "reviewer_role": "SME",
+              "criteria": [
+                {
+                  "dimension": "Kubernetes configuration",
+                  "description": "Deployments and service configuration are reproducible.",
+                  "points": 50
+                },
+                {
+                  "dimension": "Sandbox verification",
+                  "description": "Demonstrates service health and records evidence of connectivity.",
+                  "points": 50
+                }
+              ],
+              "pass_mark": 70,
+              "origin": "Example draft criteria aligned to catalogue metadata; full source rubric dimensions are not exposed by the API."
+            }
+          },
+          {
+            "module_id": "M06",
+            "title": "OpenTelemetry Collector",
+            "skills": [
+              "OpenTelemetry"
+            ],
+            "hours": 4,
+            "assessment_hours": 1,
+            "prerequisites": [
+              "M05"
+            ],
+            "rubric_template_id": "R06",
+            "reviewer_role": "SME",
+            "learning_objectives": [
+              "Configure the OpenTelemetry Collector and trace propagation.",
+              "Demonstrate one correlated trace traversing both sandbox services."
+            ],
+            "assessment_task": "Submit collector configuration and a demo showing one correlated trace across two services using test traffic.",
+            "rubric_criteria": [
+              {
+                "dimension": "Collector configuration",
+                "description": "Collector receives and exports valid trace data.",
+                "points": 50
+              },
+              {
+                "dimension": "Trace correlation",
+                "description": "Trace IDs demonstrate propagation across both sandbox services; evidence is documented without production data.",
+                "points": 50
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "DOC004",
+                "version": "doc004"
+              },
+              {
+                "source_id": "DOC003",
+                "version": "doc003"
+              }
+            ],
+            "assessment_rubric": {
+              "template_id": "R06",
+              "reviewer_role": "SME",
+              "criteria": [
+                {
+                  "dimension": "Collector configuration",
+                  "description": "Collector receives and exports valid trace data.",
+                  "points": 50
+                },
+                {
+                  "dimension": "Trace correlation",
+                  "description": "Trace IDs demonstrate propagation across both sandbox services; evidence is documented without production data.",
+                  "points": 50
+                }
+              ],
+              "pass_mark": 70,
+              "origin": "Example draft criteria aligned to catalogue metadata; full source rubric dimensions are not exposed by the API."
+            }
+          }
+        ]
+      }
+    },
+    "W03": {
+      "plan_id": "SAMPLE-EMP003",
+      "employee_id": "EMP003",
+      "version": 1,
+      "status": "pending_review",
+      "feature_version": "f-f23d580d8955bc4a88243f06",
+      "schedule": {
+        "timezone": "Asia/Kolkata",
+        "start_date": "2027-01-04",
+        "deadline": "2027-01-22",
+        "total_hours": 10,
+        "completed_module_ids": [],
+        "ordered_module_ids": [
+          "M05",
+          "M06"
+        ],
+        "tasks": [
+          {
+            "module_id": "M05",
+            "title": "Kubernetes Sandbox",
+            "status": "planned",
+            "prerequisites": [],
+            "learning_hours": 4,
+            "assessment_hours": 1,
+            "learning_objectives": [
+              "Deploy two test services in a Kubernetes sandbox namespace.",
+              "Document service deployment and verify connectivity."
+            ],
+            "assessment_rubric": {
+              "template_id": "R05",
+              "reviewer_role": "SME",
+              "criteria": [
+                {
+                  "dimension": "Kubernetes configuration",
+                  "description": "Deployments and service configuration are reproducible.",
+                  "points": 50
+                },
+                {
+                  "dimension": "Sandbox verification",
+                  "description": "Demonstrates service health and records evidence of connectivity.",
+                  "points": 50
+                }
+              ],
+              "pass_mark": 70,
+              "origin": "Example draft criteria aligned to catalogue metadata; full source rubric dimensions are not exposed by the API."
+            },
+            "reviewer_role": "SME",
+            "learning_segments": [
+              {
+                "week_start": "2027-01-04",
+                "hours": 4,
+                "sequence": 1,
+                "kind": "learning"
+              }
+            ],
+            "assessment_segments": [
+              {
+                "week_start": "2027-01-04",
+                "hours": 1,
+                "sequence": 2,
+                "kind": "assessment"
+              }
+            ],
+            "start_date": "2027-01-04",
+            "end_date": "2027-01-04"
+          },
+          {
+            "module_id": "M06",
+            "title": "OpenTelemetry Collector",
+            "status": "planned",
+            "prerequisites": [
+              "M05"
+            ],
+            "learning_hours": 4,
+            "assessment_hours": 1,
+            "learning_objectives": [
+              "Configure the OpenTelemetry Collector and trace propagation.",
+              "Demonstrate one correlated trace traversing both sandbox services."
+            ],
+            "assessment_rubric": {
+              "template_id": "R06",
+              "reviewer_role": "SME",
+              "criteria": [
+                {
+                  "dimension": "Collector configuration",
+                  "description": "Collector receives and exports valid trace data.",
+                  "points": 50
+                },
+                {
+                  "dimension": "Trace correlation",
+                  "description": "Trace IDs demonstrate propagation across both sandbox services; evidence is documented without production data.",
+                  "points": 50
+                }
+              ],
+              "pass_mark": 70,
+              "origin": "Example draft criteria aligned to catalogue metadata; full source rubric dimensions are not exposed by the API."
+            },
+            "reviewer_role": "SME",
+            "learning_segments": [
+              {
+                "week_start": "2027-01-04",
+                "hours": 2,
+                "sequence": 3,
+                "kind": "learning"
+              },
+              {
+                "week_start": "2027-01-11",
+                "hours": 2,
+                "sequence": 4,
+                "kind": "learning"
+              }
+            ],
+            "assessment_segments": [
+              {
+                "week_start": "2027-01-11",
+                "hours": 1,
+                "sequence": 5,
+                "kind": "assessment"
+              }
+            ],
+            "start_date": "2027-01-04",
+            "end_date": "2027-01-11"
+          }
+        ],
+        "weekly": [
+          {
+            "week_start": "2027-01-04",
+            "capacity_hours": 7,
+            "allocated_hours": 7,
+            "remaining_hours": 0,
+            "items": [
+              {
+                "module_id": "M05",
+                "kind": "learning",
+                "hours": 4,
+                "sequence": 1
+              },
+              {
+                "module_id": "M05",
+                "kind": "assessment",
+                "hours": 1,
+                "sequence": 2
+              },
+              {
+                "module_id": "M06",
+                "kind": "learning",
+                "hours": 2,
+                "sequence": 3
+              }
+            ]
+          },
+          {
+            "week_start": "2027-01-11",
+            "capacity_hours": 7,
+            "allocated_hours": 3,
+            "remaining_hours": 4,
+            "items": [
+              {
+                "module_id": "M06",
+                "kind": "learning",
+                "hours": 2,
+                "sequence": 4
+              },
+              {
+                "module_id": "M06",
+                "kind": "assessment",
+                "hours": 1,
+                "sequence": 5
+              }
+            ]
+          },
+          {
+            "week_start": "2027-01-18",
+            "capacity_hours": 3,
+            "allocated_hours": 0,
+            "remaining_hours": 3,
+            "items": []
+          },
+          {
+            "week_start": "2027-01-25",
+            "capacity_hours": 7,
+            "allocated_hours": 0,
+            "remaining_hours": 7,
+            "items": []
+          },
+          {
+            "week_start": "2027-02-01",
+            "capacity_hours": 7,
+            "allocated_hours": 0,
+            "remaining_hours": 7,
+            "items": []
+          },
+          {
+            "week_start": "2027-02-08",
+            "capacity_hours": 7,
+            "allocated_hours": 0,
+            "remaining_hours": 7,
+            "items": []
+          },
+          {
+            "week_start": "2027-02-15",
+            "capacity_hours": 7,
+            "allocated_hours": 0,
+            "remaining_hours": 7,
+            "items": []
+          },
+          {
+            "week_start": "2027-02-22",
+            "capacity_hours": 7,
+            "allocated_hours": 0,
+            "remaining_hours": 7,
+            "items": []
+          },
+          {
+            "week_start": "2027-03-01",
+            "capacity_hours": 7,
+            "allocated_hours": 0,
+            "remaining_hours": 7,
+            "items": []
+          },
+          {
+            "week_start": "2027-03-08",
+            "capacity_hours": 7,
+            "allocated_hours": 0,
+            "remaining_hours": 7,
+            "items": []
+          },
+          {
+            "week_start": "2027-03-15",
+            "capacity_hours": 7,
+            "allocated_hours": 0,
+            "remaining_hours": 7,
+            "items": []
+          },
+          {
+            "week_start": "2027-03-22",
+            "capacity_hours": 7,
+            "allocated_hours": 0,
+            "remaining_hours": 7,
+            "items": []
+          }
+        ]
+      }
+    },
+    "W04_inputs": {
+      "plan_id": "SAMPLE-EMP003",
+      "event_id": "DEMO-EVENT-EMP003",
+      "employee_id": "EMP003",
+      "reason": "release_crunch",
+      "occurred_at": "2027-01-08T10:00:00+05:30",
+      "overrides": [
+        {
+          "week_start": "2027-01-11",
+          "hours": 2.5
+        }
+      ],
+      "completed_module_ids": []
+    },
+    "W04_context": {
+      "schema_version": "1.0",
+      "employee_id": "EMP003",
+      "scenario": "stack_shift",
+      "quality_status": "accepted",
+      "as_of": "2027-01-08T10:00:00+05:30",
+      "feature_version": "f-896eb9b065b9ab9ecf53d4b9",
+      "dataset_version": "d-d539c4f22d8db663c5faa29b",
+      "role_version": "jd005",
+      "catalogue_version": "cat001",
+      "features": {
+        "current_skills": {
+          "Docker": 2,
+          "Kubernetes": 0,
+          "OpenTelemetry": 1
+        },
+        "required_skills": {
+          "Docker": 2,
+          "Kubernetes": 2,
+          "OpenTelemetry": 3
+        },
+        "skill_gaps": [
+          {
+            "skill": "Kubernetes",
+            "gap": 2
+          },
+          {
+            "skill": "OpenTelemetry",
+            "gap": 2
+          }
+        ],
+        "fitment": 0.4444,
+        "feedback_severity": 2,
+        "unsaid_delta": [],
+        "promotion_gap": null,
+        "stack_delta": [
+          "Kubernetes",
+          "OpenTelemetry"
+        ],
+        "urgency": "high",
+        "weekly_learning_hours": 7
+      },
+      "capacity": {
+        "timezone": "Asia/Kolkata",
+        "start_date": "2027-01-04",
+        "default_hours_per_week": 7,
+        "overrides": [
+          {
+            "week_start": "2027-01-11",
+            "hours": 2.5
+          },
+          {
+            "week_start": "2027-01-18",
+            "hours": 3
+          }
+        ],
+        "deadline": "2027-01-22"
+      },
+      "catalogue": [
+        {
+          "module_id": "M05",
+          "title": "Kubernetes Sandbox",
+          "skills": [
+            "Kubernetes"
+          ],
+          "hours": 4,
+          "assessment_hours": 1,
+          "prerequisites": [],
+          "rubric_template_id": "R05",
+          "reviewer_role": "SME"
+        },
+        {
+          "module_id": "M06",
+          "title": "OpenTelemetry Collector",
+          "skills": [
+            "OpenTelemetry"
+          ],
+          "hours": 4,
+          "assessment_hours": 1,
+          "prerequisites": [
+            "M05"
+          ],
+          "rubric_template_id": "R06",
+          "reviewer_role": "SME"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "JD005",
+          "version": "jd005"
+        },
+        {
+          "source_id": "CAT001",
+          "version": "cat001"
+        },
+        {
+          "source_id": "DOC004",
+          "version": "doc004"
+        },
+        {
+          "source_id": "WL004",
+          "version": "wl001"
+        },
+        {
+          "source_id": "DEMO-EVENT-EMP003",
+          "version": "ev-c1aff3cc2fcfed57635b0850"
+        }
+      ]
+    },
+    "W04": {
+      "plan_id": "SAMPLE-EMP003",
+      "employee_id": "EMP003",
+      "version": 2,
+      "status": "pending_review",
+      "feature_version": "f-896eb9b065b9ab9ecf53d4b9",
+      "schedule": {
+        "timezone": "Asia/Kolkata",
+        "start_date": "2027-01-04",
+        "deadline": "2027-01-22",
+        "total_hours": 10,
+        "completed_module_ids": [],
+        "ordered_module_ids": [
+          "M05",
+          "M06"
+        ],
+        "tasks": [
+          {
+            "module_id": "M05",
+            "title": "Kubernetes Sandbox",
+            "status": "planned",
+            "prerequisites": [],
+            "learning_hours": 4,
+            "assessment_hours": 1,
+            "learning_objectives": [
+              "Deploy two test services in a Kubernetes sandbox namespace.",
+              "Document service deployment and verify connectivity."
+            ],
+            "assessment_rubric": {
+              "template_id": "R05",
+              "reviewer_role": "SME",
+              "criteria": [
+                {
+                  "dimension": "Kubernetes configuration",
+                  "description": "Deployments and service configuration are reproducible.",
+                  "points": 50
+                },
+                {
+                  "dimension": "Sandbox verification",
+                  "description": "Demonstrates service health and records evidence of connectivity.",
+                  "points": 50
+                }
+              ],
+              "pass_mark": 70,
+              "origin": "Example draft criteria aligned to catalogue metadata; full source rubric dimensions are not exposed by the API."
+            },
+            "reviewer_role": "SME",
+            "learning_segments": [
+              {
+                "week_start": "2027-01-04",
+                "hours": 4,
+                "sequence": 1,
+                "kind": "learning"
+              }
+            ],
+            "assessment_segments": [
+              {
+                "week_start": "2027-01-04",
+                "hours": 1,
+                "sequence": 2,
+                "kind": "assessment"
+              }
+            ],
+            "start_date": "2027-01-04",
+            "end_date": "2027-01-04"
+          },
+          {
+            "module_id": "M06",
+            "title": "OpenTelemetry Collector",
+            "status": "planned",
+            "prerequisites": [
+              "M05"
+            ],
+            "learning_hours": 4,
+            "assessment_hours": 1,
+            "learning_objectives": [
+              "Configure the OpenTelemetry Collector and trace propagation.",
+              "Demonstrate one correlated trace traversing both sandbox services."
+            ],
+            "assessment_rubric": {
+              "template_id": "R06",
+              "reviewer_role": "SME",
+              "criteria": [
+                {
+                  "dimension": "Collector configuration",
+                  "description": "Collector receives and exports valid trace data.",
+                  "points": 50
+                },
+                {
+                  "dimension": "Trace correlation",
+                  "description": "Trace IDs demonstrate propagation across both sandbox services; evidence is documented without production data.",
+                  "points": 50
+                }
+              ],
+              "pass_mark": 70,
+              "origin": "Example draft criteria aligned to catalogue metadata; full source rubric dimensions are not exposed by the API."
+            },
+            "reviewer_role": "SME",
+            "learning_segments": [
+              {
+                "week_start": "2027-01-04",
+                "hours": 2,
+                "sequence": 3,
+                "kind": "learning"
+              },
+              {
+                "week_start": "2027-01-11",
+                "hours": 2,
+                "sequence": 4,
+                "kind": "learning"
+              }
+            ],
+            "assessment_segments": [
+              {
+                "week_start": "2027-01-11",
+                "hours": 0.5,
+                "sequence": 5,
+                "kind": "assessment"
+              },
+              {
+                "week_start": "2027-01-18",
+                "hours": 0.5,
+                "sequence": 6,
+                "kind": "assessment"
+              }
+            ],
+            "start_date": "2027-01-04",
+            "end_date": "2027-01-18"
+          }
+        ],
+        "weekly": [
+          {
+            "week_start": "2027-01-04",
+            "capacity_hours": 7,
+            "allocated_hours": 7,
+            "remaining_hours": 0,
+            "items": [
+              {
+                "module_id": "M05",
+                "kind": "learning",
+                "hours": 4,
+                "sequence": 1
+              },
+              {
+                "module_id": "M05",
+                "kind": "assessment",
+                "hours": 1,
+                "sequence": 2
+              },
+              {
+                "module_id": "M06",
+                "kind": "learning",
+                "hours": 2,
+                "sequence": 3
+              }
+            ]
+          },
+          {
+            "week_start": "2027-01-11",
+            "capacity_hours": 2.5,
+            "allocated_hours": 2.5,
+            "remaining_hours": 0,
+            "items": [
+              {
+                "module_id": "M06",
+                "kind": "learning",
+                "hours": 2,
+                "sequence": 4
+              },
+              {
+                "module_id": "M06",
+                "kind": "assessment",
+                "hours": 0.5,
+                "sequence": 5
+              }
+            ]
+          },
+          {
+            "week_start": "2027-01-18",
+            "capacity_hours": 3,
+            "allocated_hours": 0.5,
+            "remaining_hours": 2.5,
+            "items": [
+              {
+                "module_id": "M06",
+                "kind": "assessment",
+                "hours": 0.5,
+                "sequence": 6
+              }
+            ]
+          },
+          {
+            "week_start": "2027-01-25",
+            "capacity_hours": 7,
+            "allocated_hours": 0,
+            "remaining_hours": 7,
+            "items": []
+          },
+          {
+            "week_start": "2027-02-01",
+            "capacity_hours": 7,
+            "allocated_hours": 0,
+            "remaining_hours": 7,
+            "items": []
+          },
+          {
+            "week_start": "2027-02-08",
+            "capacity_hours": 7,
+            "allocated_hours": 0,
+            "remaining_hours": 7,
+            "items": []
+          },
+          {
+            "week_start": "2027-02-15",
+            "capacity_hours": 7,
+            "allocated_hours": 0,
+            "remaining_hours": 7,
+            "items": []
+          },
+          {
+            "week_start": "2027-02-22",
+            "capacity_hours": 7,
+            "allocated_hours": 0,
+            "remaining_hours": 7,
+            "items": []
+          },
+          {
+            "week_start": "2027-03-01",
+            "capacity_hours": 7,
+            "allocated_hours": 0,
+            "remaining_hours": 7,
+            "items": []
+          },
+          {
+            "week_start": "2027-03-08",
+            "capacity_hours": 7,
+            "allocated_hours": 0,
+            "remaining_hours": 7,
+            "items": []
+          },
+          {
+            "week_start": "2027-03-15",
+            "capacity_hours": 7,
+            "allocated_hours": 0,
+            "remaining_hours": 7,
+            "items": []
+          },
+          {
+            "week_start": "2027-03-22",
+            "capacity_hours": 7,
+            "allocated_hours": 0,
+            "remaining_hours": 7,
+            "items": []
+          }
+        ]
+      },
+      "timeline_diff": [
+        {
+          "week_start": "2027-01-04",
+          "previous_allocated_hours": 7,
+          "new_allocated_hours": 7,
+          "delta_hours": 0,
+          "capacity_hours": 7
+        },
+        {
+          "week_start": "2027-01-11",
+          "previous_allocated_hours": 3,
+          "new_allocated_hours": 2.5,
+          "delta_hours": -0.5,
+          "capacity_hours": 2.5
+        },
+        {
+          "week_start": "2027-01-18",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0.5,
+          "delta_hours": 0.5,
+          "capacity_hours": 3
+        },
+        {
+          "week_start": "2027-01-25",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0,
+          "delta_hours": 0,
+          "capacity_hours": 7
+        },
+        {
+          "week_start": "2027-02-01",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0,
+          "delta_hours": 0,
+          "capacity_hours": 7
+        },
+        {
+          "week_start": "2027-02-08",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0,
+          "delta_hours": 0,
+          "capacity_hours": 7
+        },
+        {
+          "week_start": "2027-02-15",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0,
+          "delta_hours": 0,
+          "capacity_hours": 7
+        },
+        {
+          "week_start": "2027-02-22",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0,
+          "delta_hours": 0,
+          "capacity_hours": 7
+        },
+        {
+          "week_start": "2027-03-01",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0,
+          "delta_hours": 0,
+          "capacity_hours": 7
+        },
+        {
+          "week_start": "2027-03-08",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0,
+          "delta_hours": 0,
+          "capacity_hours": 7
+        },
+        {
+          "week_start": "2027-03-15",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0,
+          "delta_hours": 0,
+          "capacity_hours": 7
+        },
+        {
+          "week_start": "2027-03-22",
+          "previous_allocated_hours": 0,
+          "new_allocated_hours": 0,
+          "delta_hours": 0,
+          "capacity_hours": 7
+        }
+      ]
+    },
+    "required_review_roles": [
+      "SME"
+    ],
+    "verification": {
+      "capacity_constraints": "pass",
+      "prerequisite_sequence": "pass",
+      "learning_and_assessment_totals": "pass",
+      "rubric_sums": "pass",
+      "fitment_unchanged": "pass",
+      "deadline": "pass (end_date 2027-01-18 <= deadline 2027-01-22)"
+    }
+  },
+  "EMP004": {
+    "evidence_type": "captured_n8n",
+    "W01": {
+      "request_id": "req_w01_emp004_001",
+      "employee_id": "EMP004",
+      "quality_status": "quarantined",
+      "issues": [
+        {
+          "code": "SOURCE_VERSION_CONTENT_CONFLICT",
+          "field": "source"
+        },
+        {
+          "code": "DUPLICATE_SOURCE_RECORD",
+          "field": "source"
+        }
+      ],
+      "feature_version": null,
+      "stage": "quality",
+      "status": "quarantined",
+      "error_code": "SOURCE_VERSION_CONTENT_CONFLICT",
+      "version": null,
+      "audit_response": {
+        "status": "recorded"
+      },
+      "next_step": "Quarantined: correct the source record and submit a new source version"
+    },
+    "plan": "Not generated; intake quarantined."
+  }
+}
